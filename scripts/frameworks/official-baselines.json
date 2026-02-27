@@ -1,0 +1,202 @@
+{
+  "frameworks": {
+    "owasp-asvs": {
+      "expectedRequirements": 286,
+      "expectedCategories": 14,
+      "expectedSubcategories": 71,
+      "source": "OWASP ASVS v4.0.3 Official JSON Release",
+      "sourceUrl": "https://github.com/OWASP/ASVS/releases/download/v4.0.3_release/OWASP.Application.Security.Verification.Standard.4.0.3-en.json",
+      "canonicalLanguage": "en",
+      "sourceVersion": "4.0.3 (2021-10-28)"
+    },
+    "owasp-samm": {
+      "expectedRequirements": 96,
+      "source": "Sammy Public Browse Snapshot",
+      "sourceUrl": "https://sammy.codific.com/browse/samm",
+      "canonicalLanguage": "en",
+      "sourceVersion": "Sammy snapshot 2026-02-26",
+      "expectedCategories": 5,
+      "expectedSubcategories": 15
+    },
+    "nist-ssdf": {
+      "expectedRequirements": 42,
+      "expectedCategories": 4,
+      "expectedSubcategories": 19,
+      "source": "NIST SP 800-218 SSDF Table Workbook",
+      "sourceUrl": "https://csrc.nist.gov/files/pubs/sp/800/218/final/docs/nist.sp.800-218.ssdf-table.xlsx",
+      "canonicalLanguage": "en",
+      "sourceVersion": "SP 800-218 v1.1 (2022-02-03)"
+    },
+    "nist-csf-2.0": {
+      "expectedRequirements": 52,
+      "source": "Sammy Public Browse Snapshot",
+      "sourceUrl": "https://sammy.codific.com/browse/nist-csf-20",
+      "canonicalLanguage": "en",
+      "sourceVersion": "Sammy snapshot 2026-02-26",
+      "expectedCategories": 6,
+      "expectedSubcategories": 22
+    },
+    "nist-800-53": {
+      "expectedRequirements": 1986,
+      "source": "Sammy Public Browse Snapshot",
+      "sourceUrl": "https://sammy.codific.com/browse/nist-800-53-v5",
+      "canonicalLanguage": "en",
+      "sourceVersion": "Sammy snapshot 2026-02-26",
+      "expectedCategories": 20,
+      "expectedSubcategories": 993
+    },
+    "nist-800-34": {
+      "expectedRequirements": 58,
+      "source": "Sammy Public Browse Snapshot",
+      "sourceUrl": "https://sammy.codific.com/browse/nist-800-34",
+      "canonicalLanguage": "en",
+      "sourceVersion": "Sammy snapshot 2026-02-26",
+      "expectedCategories": 6,
+      "expectedSubcategories": 29
+    },
+    "nist-800-171": {
+      "expectedRequirements": 194,
+      "source": "Sammy Public Browse Snapshot",
+      "sourceUrl": "https://sammy.codific.com/browse/nist-800-171-rev-3",
+      "canonicalLanguage": "en",
+      "sourceVersion": "Sammy snapshot 2026-02-26",
+      "expectedCategories": 17,
+      "expectedSubcategories": 97
+    },
+    "cis-csc-v8": {
+      "expectedRequirements": 306,
+      "source": "Sammy Public Browse Snapshot",
+      "sourceUrl": "https://sammy.codific.com/browse/cis-critical-security-controls",
+      "canonicalLanguage": "en",
+      "sourceVersion": "Sammy snapshot 2026-02-26",
+      "expectedCategories": 18,
+      "expectedSubcategories": 153
+    },
+    "cyberfundamentals-20": {
+      "expectedRequirements": 142,
+      "source": "Sammy Public Browse Snapshot",
+      "sourceUrl": "https://sammy.codific.com/browse/cybersecurity-fundamentals-20",
+      "canonicalLanguage": "en",
+      "sourceVersion": "Sammy snapshot 2026-02-26",
+      "expectedCategories": 6,
+      "expectedSubcategories": 22
+    },
+    "dsomm": {
+      "expectedRequirements": 378,
+      "source": "Sammy Public Browse Snapshot",
+      "sourceUrl": "https://sammy.codific.com/browse/dsomm",
+      "canonicalLanguage": "en",
+      "sourceVersion": "Sammy snapshot 2026-02-26",
+      "expectedCategories": 5,
+      "expectedSubcategories": 19
+    },
+    "bsimm-15": {
+      "expectedRequirements": 256,
+      "source": "Sammy Public Browse Snapshot",
+      "sourceUrl": "https://sammy.codific.com/browse/bsimm-15",
+      "canonicalLanguage": "en",
+      "sourceVersion": "Sammy snapshot 2026-02-26",
+      "expectedCategories": 4,
+      "expectedSubcategories": 12
+    },
+    "nis2": {
+      "expectedRequirements": 86,
+      "source": "Sammy Public Browse Snapshot",
+      "sourceUrl": "https://sammy.codific.com/browse/nis2",
+      "canonicalLanguage": "en",
+      "sourceVersion": "Sammy snapshot 2026-02-26",
+      "expectedCategories": 6,
+      "expectedSubcategories": 18
+    },
+    "aima": {
+      "expectedRequirements": 150,
+      "source": "Sammy Public Browse Snapshot",
+      "sourceUrl": "https://sammy.codific.com/browse/aima",
+      "canonicalLanguage": "en",
+      "sourceVersion": "Sammy snapshot 2026-02-26",
+      "expectedCategories": 8,
+      "expectedSubcategories": 24
+    },
+    "cmmc-l1-l2": {
+      "expectedRequirements": 110,
+      "expectedCategories": 14,
+      "expectedSubcategories": 14,
+      "source": "NIST SP 800-171r2 official PDF (CMMC L1/L2 mapped extraction)",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-171r2.pdf",
+      "canonicalLanguage": "en",
+      "sourceVersion": "NIST SP 800-171 Rev.2 + CMMC 2.0 L1 subset mapping"
+    },
+    "iso27001-2022": {
+      "expectedRequirements": 93,
+      "source": "ISO/IEC 27001:2022 official standard (ISO webstore listing)",
+      "sourceUrl": "https://www.iso.org/standard/82875.html",
+      "canonicalLanguage": "en",
+      "sourceVersion": "ISO/IEC 27001:2022"
+    },
+    "iso-27002-2022": {
+      "expectedRequirements": 93,
+      "source": "ISO/IEC 27002:2022 official standard (ISO webstore listing)",
+      "sourceUrl": "https://www.iso.org/standard/75652.html",
+      "canonicalLanguage": "en",
+      "sourceVersion": "ISO/IEC 27002:2022"
+    },
+    "iec-62443-4-1": {
+      "expectedRequirements": 52,
+      "source": "IEC 62443-4-1 official standard (IEC webstore listing)",
+      "sourceUrl": "https://webstore.iec.ch/en/publication/33615",
+      "canonicalLanguage": "en",
+      "sourceVersion": "IEC 62443-4-1:2018"
+    },
+    "secure-controls-framework": {
+      "expectedRequirements": 2478,
+      "source": "Sammy Public Browse Snapshot",
+      "sourceUrl": "https://sammy.codific.com/browse/secure-controls-framework",
+      "canonicalLanguage": "en",
+      "sourceVersion": "Sammy snapshot 2026-02-26",
+      "expectedCategories": 33,
+      "expectedSubcategories": 1239
+    },
+    "cloud-controls-matrix": {
+      "expectedRequirements": 522,
+      "source": "Sammy Public Browse Snapshot",
+      "sourceUrl": "https://sammy.codific.com/browse/cloud-controls-matrix",
+      "canonicalLanguage": "en",
+      "sourceVersion": "Sammy snapshot 2026-02-26",
+      "expectedCategories": 17,
+      "expectedSubcategories": 197
+    },
+    "mlps-2.0": {
+      "expectedRequirements": 345,
+      "source": "China National Standard platform entry for MLPS baseline standard",
+      "sourceUrl": "https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=BAFB89DC49BEE2D55D9F8F3B9A17B67A",
+      "canonicalLanguage": "zh",
+      "sourceVersion": "GB/T 22239-2019"
+    },
+    "guomi-sm": {
+      "expectedRequirements": 45,
+      "source": "China National Standard platform entry for Guomi algorithm standard",
+      "sourceUrl": "https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=7803DE42D3BC5E80B0C3E5D8E873D56A",
+      "canonicalLanguage": "zh",
+      "sourceVersion": "GB/T 32907-2016 (SM4)"
+    },
+    "nist-800-161": {
+      "expectedRequirements": 88,
+      "expectedCategories": 7,
+      "expectedSubcategories": 7,
+      "source": "NIST SP 800-161 Rev.1 Update 1 Table 26 workbook (official XLSX)",
+      "sourceUrl": "https://csrc.nist.gov/files/pubs/sp/800/161/r1/upd1/final/docs/sp800-161r1-table26.xlsx",
+      "canonicalLanguage": "en",
+      "sourceVersion": "NIST SP 800-161 Rev.1 Update 1 Table 26 (2024-11-01)"
+    },
+    "pci-dss": {
+      "expectedRequirements": 18,
+      "source": "PCI SSC official document library (PCI DSS v4.0.1 listing/download endpoint)",
+      "sourceUrl": "https://www.pcisecuritystandards.org/document_library/",
+      "canonicalLanguage": "en",
+      "sourceVersion": "PCI DSS v4.0.1 (download endpoint verified 2026-02-26)"
+    }
+  },
+  "meta": {
+    "notes": "canonicalLanguage: cn frameworks default zh; others default en. Fill source/sourceUrl/sourceVersion with official references."
+  }
+}

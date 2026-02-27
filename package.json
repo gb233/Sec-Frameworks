@@ -1,0 +1,43 @@
+{
+  "name": "china-security-framework",
+  "version": "1.0.0",
+  "description": "中安框架 - 整合国际与中国安全标准的开源平台",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 5001",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "frameworks:audit": "node scripts/frameworks/audit-sammy.mjs",
+    "frameworks:pull-asvs": "python3 scripts/frameworks/pull-owasp-asvs.py",
+    "frameworks:pull-sammy": "python3 scripts/frameworks/pull-sammy-batch.py",
+    "frameworks:pull-sammy-one": "python3 scripts/frameworks/pull-sammy-batch.py --framework",
+    "frameworks:pull-ssdf": "python3 scripts/frameworks/pull-nist-ssdf.py",
+    "frameworks:pull-800-161": "python3 scripts/frameworks/pull-nist-800-161.py",
+    "frameworks:pull-cmmc": "python3 scripts/frameworks/pull-cmmc-l1-l2.py",
+    "frameworks:sync-index": "node scripts/frameworks/sync-index-counts.mjs",
+    "frameworks:derive": "node scripts/frameworks/derive-translations.mjs",
+    "frameworks:validate": "node scripts/frameworks/validate-translations.mjs",
+    "frameworks:verify-gate": "node scripts/frameworks/verify-extraction-gate.mjs",
+    "frameworks:verify-one": "node scripts/frameworks/verify-extraction-gate.mjs"
+  },
+  "dependencies": {
+    "fuse.js": "^7.0.0",
+    "lucide-react": "^0.294.0",
+    "next": "14.0.4",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.0",
+    "autoprefixer": "^10.4.16",
+    "bing-translate-api": "^4.2.0",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.3.6",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

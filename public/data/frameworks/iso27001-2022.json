@@ -1,0 +1,563 @@
+{
+  "id": "iso27001-2022",
+  "name": "ISO 27001:2022",
+  "fullName": "ISO/IEC 27001:2022 Information Security Management Systems",
+  "version": "2022",
+  "type": "standard",
+  "domain": "cybersecurity",
+  "description": "ISO/IEC 27001:2022是信息安全管理体系(ISMS)的国际标准，为组织建立、实施、维护和持续改进信息安全管理提供要求。2022版本更新了控制结构，采用ISO定义的安全控制组织方式，包含93个控制项。",
+  "website": "https://www.iso.org/standard/27001",
+  "organization": "ISO/IEC",
+  "releaseDate": "2022-10-25",
+  "lastUpdated": "2022-10-25",
+  "language": "zh",
+  "stats": {
+    "totalRequirements": 93,
+    "organizational": 37,
+    "people": 8,
+    "physical": 14,
+    "technological": 34
+  },
+  "categories": [
+    {
+      "id": "organizational",
+      "code": "ORG",
+      "name": "组织控制",
+      "description": "定义信息安全管理体系的组织层面控制",
+      "requirements": 37,
+      "subcategories": [
+        {
+          "id": "org-governance",
+          "code": "ORG.1",
+          "name": "信息安全治理",
+          "description": "建立信息安全治理框架",
+          "requirements": [
+            {
+              "id": "org-1-1",
+              "code": "5.1",
+              "name": "信息安全政策",
+              "description": "建立信息安全政策并定期审查。",
+              "level": "1",
+              "verification": "审查信息安全政策"
+            },
+            {
+              "id": "org-1-2",
+              "code": "5.2",
+              "name": "信息安全角色",
+              "description": "定义和分配信息安全角色和责任。",
+              "level": "1",
+              "verification": "审查角色分配"
+            },
+            {
+              "id": "org-1-3",
+              "code": "5.3",
+              "name": "职责分离",
+              "description": "实施职责分离防止未授权访问。",
+              "level": "2",
+              "verification": "审查职责分离实施"
+            },
+            {
+              "id": "org-1-4",
+              "code": "5.4",
+              "name": "管理责任",
+              "description": "管理层承担信息安全责任。",
+              "level": "1",
+              "verification": "审查管理责任声明"
+            },
+            {
+              "id": "org-1-5",
+              "code": "5.5",
+              "name": "与权威机构的联系",
+              "description": "建立与监管机构的联系。",
+              "level": "2",
+              "verification": "审查联系机制"
+            }
+          ]
+        },
+        {
+          "id": "org-risk",
+          "code": "ORG.2",
+          "name": "风险管理",
+          "description": "实施信息安全风险管理",
+          "requirements": [
+            {
+              "id": "org-2-1",
+              "code": "5.6",
+              "name": "风险评估",
+              "description": "定期进行信息安全风险评估。",
+              "level": "1",
+              "verification": "审查风险评估"
+            },
+            {
+              "id": "org-2-2",
+              "code": "5.7",
+              "name": "风险处置",
+              "description": "实施风险处置计划。",
+              "level": "1",
+              "verification": "审查风险处置计划"
+            },
+            {
+              "id": "org-2-3",
+              "code": "5.8",
+              "name": "风险接受",
+              "description": "正式接受残余风险。",
+              "level": "2",
+              "verification": "审查风险接受声明"
+            },
+            {
+              "id": "org-2-4",
+              "code": "5.9",
+              "name": "风险监控",
+              "description": "持续监控信息安全风险。",
+              "level": "2",
+              "verification": "审查风险监控"
+            },
+            {
+              "id": "org-2-5",
+              "code": "5.10",
+              "name": "风险沟通",
+              "description": "与利益相关者沟通风险。",
+              "level": "2",
+              "verification": "审查风险沟通"
+            }
+          ]
+        },
+        {
+          "id": "org-operations",
+          "code": "ORG.3",
+          "name": "运营安全",
+          "description": "管理日常运营安全",
+          "requirements": [
+            {
+              "id": "org-3-1",
+              "code": "5.11",
+              "name": "资产清单",
+              "description": "维护信息资产清单。",
+              "level": "1",
+              "verification": "审查资产清单"
+            },
+            {
+              "id": "org-3-2",
+              "code": "5.12",
+              "name": "资产分类",
+              "description": "对信息资产进行分类。",
+              "level": "1",
+              "verification": "审查资产分类"
+            },
+            {
+              "id": "org-3-3",
+              "code": "5.13",
+              "name": "标记处理",
+              "description": "根据分类标记和处理信息。",
+              "level": "2",
+              "verification": "审查标记处理"
+            },
+            {
+              "id": "org-3-4",
+              "code": "5.14",
+              "name": "信息传输",
+              "description": "安全地传输信息。",
+              "level": "2",
+              "verification": "审查传输安全"
+            },
+            {
+              "id": "org-3-5",
+              "code": "5.15",
+              "name": "访问控制策略",
+              "description": "制定访问控制策略。",
+              "level": "1",
+              "verification": "审查访问控制策略"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "code": "PPL",
+      "name": "人员控制",
+      "description": "管理与人员相关的安全风险",
+      "requirements": 8,
+      "subcategories": [
+        {
+          "id": "ppl-screening",
+          "code": "PPL.1",
+          "name": "人员筛选",
+          "description": "筛选和聘用安全人员",
+          "requirements": [
+            {
+              "id": "ppl-1-1",
+              "code": "6.1",
+              "name": "背景调查",
+              "description": "对候选人进行背景调查。",
+              "level": "2",
+              "verification": "审查背景调查"
+            },
+            {
+              "id": "ppl-1-2",
+              "code": "6.2",
+              "name": "聘用条款",
+              "description": "在聘用合同中包含安全条款。",
+              "level": "1",
+              "verification": "审查聘用条款"
+            },
+            {
+              "id": "ppl-1-3",
+              "code": "6.3",
+              "name": "保密协议",
+              "description": "签署保密协议。",
+              "level": "1",
+              "verification": "审查保密协议"
+            },
+            {
+              "id": "ppl-1-4",
+              "code": "6.4",
+              "name": "定期审查",
+              "description": "定期审查人员安全状态。",
+              "level": "2",
+              "verification": "审查定期审查记录"
+            }
+          ]
+        },
+        {
+          "id": "ppl-awareness",
+          "code": "PPL.2",
+          "name": "意识与培训",
+          "description": "提升人员安全意识",
+          "requirements": [
+            {
+              "id": "ppl-2-1",
+              "code": "6.5",
+              "name": "安全培训",
+              "description": "提供信息安全培训。",
+              "level": "1",
+              "verification": "审查培训记录"
+            },
+            {
+              "id": "ppl-2-2",
+              "code": "6.6",
+              "name": "意识提升",
+              "description": "提升安全意识和文化。",
+              "level": "1",
+              "verification": "审查意识活动"
+            },
+            {
+              "id": "ppl-2-3",
+              "code": "6.7",
+              "name": "纪律流程",
+              "description": "建立违反安全政策的纪律流程。",
+              "level": "2",
+              "verification": "审查纪律流程"
+            },
+            {
+              "id": "ppl-2-4",
+              "code": "6.8",
+              "name": "离职管理",
+              "description": "管理员工离职的安全事项。",
+              "level": "1",
+              "verification": "审查离职流程"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "physical",
+      "code": "PHY",
+      "name": "物理控制",
+      "description": "保护物理环境和资产",
+      "requirements": 14,
+      "subcategories": [
+        {
+          "id": "phy-perimeter",
+          "code": "PHY.1",
+          "name": "物理边界",
+          "description": "保护物理边界安全",
+          "requirements": [
+            {
+              "id": "phy-1-1",
+              "code": "7.1",
+              "name": "安全区域",
+              "description": "定义和保护安全区域。",
+              "level": "1",
+              "verification": "审查安全区域"
+            },
+            {
+              "id": "phy-1-2",
+              "code": "7.2",
+              "name": "物理入口",
+              "description": "控制物理入口。",
+              "level": "1",
+              "verification": "审查入口控制"
+            },
+            {
+              "id": "phy-1-3",
+              "code": "7.3",
+              "name": "办公室安全",
+              "description": "保护办公室和设施。",
+              "level": "1",
+              "verification": "审查办公室安全"
+            },
+            {
+              "id": "phy-1-4",
+              "code": "7.4",
+              "name": "物理监控",
+              "description": "监控物理环境。",
+              "level": "2",
+              "verification": "审查物理监控"
+            },
+            {
+              "id": "phy-1-5",
+              "code": "7.5",
+              "name": "物理防护",
+              "description": "防护物理威胁。",
+              "level": "2",
+              "verification": "审查物理防护"
+            }
+          ]
+        },
+        {
+          "id": "phy-equipment",
+          "code": "PHY.2",
+          "name": "设备安全",
+          "description": "保护设备和资产",
+          "requirements": [
+            {
+              "id": "phy-2-1",
+              "code": "7.6",
+              "name": "设备安置",
+              "description": "安全地安置设备。",
+              "level": "1",
+              "verification": "审查设备安置"
+            },
+            {
+              "id": "phy-2-2",
+              "code": "7.7",
+              "name": "电力供应",
+              "description": "确保持续电力供应。",
+              "level": "1",
+              "verification": "审查电力供应"
+            },
+            {
+              "id": "phy-2-3",
+              "code": "7.8",
+              "name": "布线安全",
+              "description": "保护通信布线。",
+              "level": "2",
+              "verification": "审查布线安全"
+            },
+            {
+              "id": "phy-2-4",
+              "code": "7.9",
+              "name": "设备维护",
+              "description": "维护设备安全。",
+              "level": "1",
+              "verification": "审查设备维护"
+            },
+            {
+              "id": "phy-2-5",
+              "code": "7.10",
+              "name": "资产处置",
+              "description": "安全地处置资产。",
+              "level": "1",
+              "verification": "审查资产处置"
+            }
+          ]
+        },
+        {
+          "id": "phy-storage",
+          "code": "PHY.3",
+          "name": "存储介质",
+          "description": "管理存储介质安全",
+          "requirements": [
+            {
+              "id": "phy-3-1",
+              "code": "7.11",
+              "name": "介质管理",
+              "description": "管理存储介质。",
+              "level": "1",
+              "verification": "审查介质管理"
+            },
+            {
+              "id": "phy-3-2",
+              "code": "7.12",
+              "name": "介质处置",
+              "description": "安全地处置介质。",
+              "level": "1",
+              "verification": "审查介质处置"
+            },
+            {
+              "id": "phy-3-3",
+              "code": "7.13",
+              "name": "设备转移",
+              "description": "安全地转移设备。",
+              "level": "2",
+              "verification": "审查设备转移"
+            },
+            {
+              "id": "phy-3-4",
+              "code": "7.14",
+              "name": "备用设备",
+              "description": "维护备用设备。",
+              "level": "2",
+              "verification": "审查备用设备"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technological",
+      "code": "TEC",
+      "name": "技术控制",
+      "description": "实施技术层面的安全控制",
+      "requirements": 34,
+      "subcategories": [
+        {
+          "id": "tec-access",
+          "code": "TEC.1",
+          "name": "访问控制",
+          "description": "实施技术访问控制",
+          "requirements": [
+            {
+              "id": "tec-1-1",
+              "code": "8.1",
+              "name": "用户识别",
+              "description": "唯一识别和认证用户。",
+              "level": "1",
+              "verification": "审查用户识别"
+            },
+            {
+              "id": "tec-1-2",
+              "code": "8.2",
+              "name": "特权访问",
+              "description": "控制特权访问权限。",
+              "level": "1",
+              "verification": "审查特权访问"
+            },
+            {
+              "id": "tec-1-3",
+              "code": "8.3",
+              "name": "信息访问",
+              "description": "限制信息访问。",
+              "level": "1",
+              "verification": "审查信息访问控制"
+            },
+            {
+              "id": "tec-1-4",
+              "code": "8.4",
+              "name": "源代码访问",
+              "description": "控制源代码访问。",
+              "level": "2",
+              "verification": "审查源代码访问"
+            },
+            {
+              "id": "tec-1-5",
+              "code": "8.5",
+              "name": "安全登录",
+              "description": "实施安全登录程序。",
+              "level": "1",
+              "verification": "审查登录安全"
+            }
+          ]
+        },
+        {
+          "id": "tec-crypto",
+          "code": "TEC.2",
+          "name": "密码学",
+          "description": "使用密码学保护信息",
+          "requirements": [
+            {
+              "id": "tec-2-1",
+              "code": "8.6",
+              "name": "加密策略",
+              "description": "制定加密使用策略。",
+              "level": "1",
+              "verification": "审查加密策略"
+            },
+            {
+              "id": "tec-2-2",
+              "code": "8.7",
+              "name": "密钥管理",
+              "description": "管理加密密钥。",
+              "level": "2",
+              "verification": "审查密钥管理"
+            },
+            {
+              "id": "tec-2-3",
+              "code": "8.8",
+              "name": "传输加密",
+              "description": "加密传输中的信息。",
+              "level": "1",
+              "verification": "审查传输加密"
+            },
+            {
+              "id": "tec-2-4",
+              "code": "8.9",
+              "name": "存储加密",
+              "description": "加密存储的信息。",
+              "level": "2",
+              "verification": "审查存储加密"
+            },
+            {
+              "id": "tec-2-5",
+              "code": "8.10",
+              "name": "密钥保护",
+              "description": "保护加密密钥。",
+              "level": "2",
+              "verification": "审查密钥保护"
+            }
+          ]
+        },
+        {
+          "id": "tec-operations",
+          "code": "TEC.3",
+          "name": "运营安全",
+          "description": "确保运营环境安全",
+          "requirements": [
+            {
+              "id": "tec-3-1",
+              "code": "8.11",
+              "name": "恶意软件防护",
+              "description": "防护恶意软件。",
+              "level": "1",
+              "verification": "审查恶意软件防护"
+            },
+            {
+              "id": "tec-3-2",
+              "code": "8.12",
+              "name": "备份",
+              "description": "备份信息资产。",
+              "level": "1",
+              "verification": "审查备份"
+            },
+            {
+              "id": "tec-3-3",
+              "code": "8.13",
+              "name": "日志记录",
+              "description": "记录和监控活动。",
+              "level": "1",
+              "verification": "审查日志记录"
+            },
+            {
+              "id": "tec-3-4",
+              "code": "8.14",
+              "name": "系统监控",
+              "description": "监控系统活动。",
+              "level": "2",
+              "verification": "审查系统监控"
+            },
+            {
+              "id": "tec-3-5",
+              "code": "8.15",
+              "name": "时钟同步",
+              "description": "同步系统时钟。",
+              "level": "1",
+              "verification": "审查时钟同步"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

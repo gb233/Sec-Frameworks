@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中安框架 - 安全框架浏览器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', 'Noto Sans SC', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+        /* Focus visible for accessibility */
+        :focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+
+        /* Card states - fixed color semantics */
+        .req-card { transition: all 0.2s ease; }
+        .req-card:hover { box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.08); }
+        .req-card.assessed { border-left: 3px solid #3b82f6; }
+
+        /* Score badge - single score display */
+        .score-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .score-0 { background: #f1f5f9; color: #64748b; }
+        .score-1 { background: #fef2f2; color: #dc2626; }
+        .score-2 { background: #fffbeb; color: #d97706; }
+        .score-3 { background: #f0fdf4; color: #16a34a; }
+
+        /* Quick score buttons */
+        .quick-score {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.15s ease;
+            border: 2px solid #e2e8f0;
+            background: white;
+            color: #64748b;
+        }
+        .quick-score:hover { transform: translateY(-2px); border-color: #94a3b8; }
+        .quick-score:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+        .quick-score.selected-0 { background: #f1f5f9; border-color: #94a3b8; color: #475569; }
+        .quick-score.selected-1 { background: #fef2f2; border-color: #dc2626; color: #dc2626; }
+        .quick-score.selected-2 { background: #fffbeb; border-color: #d97706; color: #d97706; }
+        .quick-score.selected-3 { background: #f0fdf4; border-color: #16a34a; color: #16a34a; }
+
+        /* Floating bar */
+        .floating-bar {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            from { transform: translate(-50%, 100%); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+
+        /* Assessment panel - fixed positioning */
+        .assessment-panel {
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* Level badges */
+        .level-badge {
+            font-size: 0.625rem;
+            font-weight: 700;
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+            text-transform: uppercase;
+        }
+        .level-L1 { background: #fef3c7; color: #92400e; }
+        .level-L2 { background: #dbeafe; color: #1e40af; }
+        .level-L3 { background: #d1fae5; color: #065f46; }
+
+        /* Risk badge - distinct from score colors */
+        .risk-badge {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 1024px) {
+            .sidebar { width: 240px; }
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                width: 100%;
+                height: auto;
+                max-height: 60vh;
+                transform: translateY(calc(100% - 56px));
+                z-index: 40;
+                border-radius: 1rem 1rem 0 0;
+            }
+            .sidebar.open { transform: translateY(0); }
+            .floating-bar {
+                position: static;
+                transform: none;
+                margin: 1rem;
+                width: auto;
+            }
+            .main-content { padding-bottom: 80px; }
+        }
+
+        /* Progress ring */
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.5s ease;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+        }
+        .tooltip:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.5rem 0.75rem;
+            background: #1e293b;
+            color: white;
+            font-size: 0.75rem;
+            border-radius: 0.375rem;
+            white-space: nowrap;
+            z-index: 100;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Keyboard hint */
+        kbd {
+            font-family: monospace;
+            padding: 0.125rem 0.375rem;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 h-screen overflow-hidden">
+
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg">
+        跳转到主要内容
+    </a>
+
+    <!-- Top Navigation -->
+    <header class="bg-white border-b border-slate-200 h-14 flex items-center px-4 justify-between shrink-0">
+        <div class="flex items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                </div>
+                <span class="font-bold text-lg text-slate-800">中安框架</span>
+            </div>
+            <nav class="flex gap-1" role="tablist">
+                <a href="#" class="px-3 py-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-md" role="tab">框架浏览</a>
+                <a href="#" class="px-3 py-1.5 text-sm font-medium text-blue-600 bg-blue-50 rounded-md" role="tab" aria-selected="true">成熟度评估</a>
+                <a href="#" class="px-3 py-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-md" role="tab">框架对比</a>
+            </nav>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <!-- Progress Summary -->
+            <div class="flex items-center gap-3">
+                <div class="relative w-10 h-10" role="img" aria-label="评估进度 25%">
+                    <svg class="w-10 h-10 transform -rotate-90">
+                        <circle cx="20" cy="20" r="16" stroke="#e2e8f0" stroke-width="3" fill="none"/>
+                        <circle cx="20" cy="20" r="16" stroke="#3b82f6" stroke-width="3" fill="none"
+                                stroke-dasharray="100" stroke-dashoffset="75" stroke-linecap="round" class="progress-ring-circle"/>
+                    </svg>
+                    <span class="absolute inset-0 flex items-center justify-center text-xs font-bold text-slate-700">25%</span>
+                </div>
+                <div class="text-sm">
+                    <div class="font-medium text-slate-900">12 / 50 已评估</div>
+                    <div class="text-xs text-slate-500">预计成熟度: L2</div>
+                </div>
+            </div>
+            <button class="px-3 py-1.5 text-sm font-medium text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
+                查看报告
+            </button>
+        </div>
+    </header>
+
+    <div class="flex h-[calc(100vh-56px)]">
+        <!-- Sidebar -->
+        <aside class="sidebar w-72 bg-white border-r border-slate-200 flex flex-col overflow-hidden">
+            <div class="p-3 border-b border-slate-200">
+                <button class="w-full flex items-center gap-3 p-2 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors text-left">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">OWASP</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="font-semibold text-slate-900 truncate">OWASP ASVS</div>
+                        <div class="text-xs text-slate-500">v4.0.3 · 286 要求</div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Quick Filters -->
+            <div class="px-3 py-2 border-b border-slate-200">
+                <div class="flex gap-2">
+                    <button class="flex-1 py-1.5 text-xs font-medium bg-slate-800 text-white rounded" aria-pressed="true">全部</button>
+                    <button class="flex-1 py-1.5 text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 rounded transition-colors">未评估</button>
+                    <button class="flex-1 py-1.5 text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 rounded transition-colors">已评估</button>
+                </div>
+            </div>
+
+            <!-- Category List -->
+            <nav class="flex-1 overflow-y-auto p-2" aria-label="框架分类">
+                <div class="mb-1">
+                    <button class="w-full flex items-center gap-2 px-2 py-2 rounded-lg bg-blue-50 text-blue-700 font-medium text-sm" aria-expanded="true">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                        <span class="flex-1 text-left">V1 架构设计</span>
+                        <div class="flex items-center gap-1">
+                            <div class="w-12 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                                <div class="w-3/4 h-full bg-blue-500 rounded-full"></div>
+                            </div>
+                            <span class="text-xs">12/16</span>
+                        </div>
+                    </button>
+                    <div class="ml-4 mt-1 space-y-0.5">
+                        <a href="#" class="w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 text-sm transition-colors">
+                            <div class="w-1.5 h-1.5 rounded-full bg-green-500"></div>
+                            <span class="flex-1 text-left">V1.1 安全架构</span>
+                            <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-full flex items-center gap-2 px-2 py-1.5 rounded-lg bg-blue-100 text-blue-800 font-medium text-sm" aria-current="page">
+                            <div class="w-1.5 h-1.5 rounded-full bg-blue-500"></div>
+                            <span class="flex-1 text-left">V1.2 认证架构</span>
+                            <span class="text-xs text-blue-600">评估中</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="main-content" class="flex-1 flex flex-col min-w-0 bg-slate-50 main-content">
+            <!-- Filter Bar -->
+            <div class="bg-white border-b border-slate-200 px-4 py-2 flex items-center justify-between">
+                <nav aria-label="面包屑" class="text-sm">
+                    <ol class="flex items-center gap-2">
+                        <li><a href="#" class="text-slate-500 hover:text-slate-700">OWASP ASVS</a></li>
+                        <li class="text-slate-300">/</li>
+                        <li><a href="#" class="text-slate-500 hover:text-slate-700">V1 架构设计</a></li>
+                        <li class="text-slate-300">/</li>
+                        <li class="font-medium text-slate-900" aria-current="page">V1.2 认证架构</li>
+                        <li class="text-xs text-slate-400">(18 个要求)</li>
+                    </ol>
+                </nav>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-slate-500">排序:</span>
+                    <select class="text-sm border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 py-1">
+                        <option>按编号</option>
+                        <option>按优先级</option>
+                        <option>按评估状态</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Requirements List -->
+            <div class="flex-1 overflow-y-auto p-4">
+                <div class="max-w-4xl mx-auto space-y-2">
+
+                    <!-- Requirement Card 1 - Assessed (Score 1) -->
+                    <article class="req-card assessed bg-white rounded-lg border border-slate-200" data-requirement-id="v1.2.1">
+                        <div class="p-3">
+                            <div class="flex items-start gap-3">
+                                <!-- Level & Assessment Status -->
+                                <div class="flex flex-col items-center gap-1 shrink-0">
+                                    <span class="level-badge level-L1" title="Level 1 - 基础要求">L1</span>
+                                    <button class="w-7 h-7 rounded-full bg-blue-500 text-white flex items-center justify-center"
+                                            aria-label="已评估: 部分实施，点击修改"
+                                            onclick="toggleAssessment('v1.2.1')">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <!-- Content -->
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <div class="flex-1">
+                                            <div class="flex items-center gap-2 mb-0.5">
+                                                <code class="text-xs font-mono text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">V1.2.1</code>
+                                                <h3 class="font-semibold text-slate-900 text-sm">认证流程架构</h3>
+                                            </div>
+                                            <p class="text-sm text-slate-600 line-clamp-2">
+                                                验证应用程序使用安全的认证流程，包括多因素认证(MFA)的支持能力。
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Assessment Result - Fixed: Single score display -->
+                                    <div class="mt-2 flex items-center gap-3 flex-wrap">
+                                        <span class="score-badge score-1">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                                            </svg>
+                                            部分实施 (1/3)
+                                        </span>
+                                        <span class="text-xs text-slate-500 truncate max-w-xs">
+                                            备注: 已实施基础MFA，但缺少备份机制
+                                        </span>
+                                        <button onclick="toggleAssessment('v1.2.1')" class="text-xs text-blue-600 hover:text-blue-700 font-medium ml-auto">
+                                            修改
+                                        </button>
+                                    </div>
+
+                                    <!-- Tags -->
+                                    <div class="flex items-center gap-1.5 mt-2 flex-wrap">
+                                        <span class="tooltip inline-flex items-center px-1.5 py-0.5 text-xs bg-slate-100 text-slate-600 rounded" data-tooltip="Common Weakness Enumeration - 通用弱点枚举">
+                                            CWE-306
+                                        </span>
+                                        <span class="tooltip inline-flex items-center px-1.5 py-0.5 text-xs bg-slate-100 text-slate-600 rounded" data-tooltip="NIST SP 800-53 控制项">
+                                            NIST IA-2
+                                        </span>
+                                        <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-xs risk-badge rounded font-medium">
+                                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                                            </svg>
+                                            高风险
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Inline Assessment Panel -->
+                        <div id="assessment-v1.2.1" class="assessment-panel hidden" role="region" aria-label="V1.2.1 评估面板">
+                            <div class="p-3">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h4 class="font-medium text-slate-900 text-sm">快速评估 <span class="text-xs text-slate-500 font-normal">(快捷键: 1-4)</span></h4>
+                                    <button onclick="toggleAssessment('v1.2.1')" class="text-slate-400 hover:text-slate-600 p-1" aria-label="关闭评估面板">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <!-- Quick Score Selector -->
+                                <div class="flex items-center gap-2 mb-3" role="radiogroup" aria-label="评分选择">
+                                    <button class="quick-score selected-1" role="radio" aria-checked="true" data-score="0" onclick="selectScore(this, 0)" title="未实施 (0分) - 快捷键 1">
+                                        0
+                                    </button>
+                                    <button class="quick-score selected-1" role="radio" aria-checked="true" data-score="1" onclick="selectScore(this, 1)" title="部分实施 (1分) - 快捷键 2">
+                                        1
+                                    </button>
+                                    <button class="quick-score" role="radio" aria-checked="false" data-score="2" onclick="selectScore(this, 2)" title="基本实施 (2分) - 快捷键 3">
+                                        2
+                                    </button>
+                                    <button class="quick-score" role="radio" aria-checked="false" data-score="3" onclick="selectScore(this, 3)" title="完全实施 (3分) - 快捷键 4">
+                                        3
+                                    </button>
+                                    <div class="ml-2 text-sm">
+                                        <span class="font-medium text-red-600">部分实施</span>
+                                    </div>
+                                </div>
+
+                                <!-- Note Input -->
+                                <div class="mb-3">
+                                    <label for="note-v1.2.1" class="sr-only">评估备注</label>
+                                    <textarea id="note-v1.2.1" placeholder="添加评估备注（可选）..."
+                                        class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
+                                        rows="2">已实施基础MFA，但缺少备份机制</textarea>
+                                </div>
+
+                                <!-- Actions - Fixed: Always visible -->
+                                <div class="flex justify-end gap-2">
+                                    <button class="px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-200 rounded-lg transition-colors" onclick="toggleAssessment('v1.2.1')">
+                                        取消 <kbd>Esc</kbd>
+                                    </button>
+                                    <button class="px-3 py-1.5 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors" onclick="saveAssessment('v1.2.1')">
+                                        保存 <kbd>Enter</kbd>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Requirement Card 2 - Not Assessed -->
+                    <article class="req-card bg-white rounded-lg border border-slate-200" data-requirement-id="v1.2.2">
+                        <div class="p-3">
+                            <div class="flex items-start gap-3">
+                                <div class="flex flex-col items-center gap-1 shrink-0">
+                                    <span class="level-badge level-L2" title="Level 2 - 标准要求">L2</span>
+                                    <button class="w-7 h-7 rounded-full bg-slate-100 text-slate-400 hover:bg-blue-100 hover:text-blue-600 flex items-center justify-center transition-colors"
+                                            aria-label="未评估，点击开始评估"
+                                            onclick="toggleAssessment('v1.2.2')">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <div class="flex-1">
+                                            <div class="flex items-center gap-2 mb-0.5">
+                                                <code class="text-xs font-mono text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">V1.2.2</code>
+                                                <h3 class="font-semibold text-slate-900 text-sm">密码策略架构</h3>
+                                                <span class="px-1.5 py-0.5 text-xs bg-slate-100 text-slate-500 rounded">未评估</span>
+                                            </div>
+                                            <p class="text-sm text-slate-600 line-clamp-2">
+                                                验证应用程序实现了安全的密码存储和验证机制，包括加盐哈希和适当的密码复杂度要求。
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-center gap-1.5 mt-2 flex-wrap">
+                                        <span class="tooltip inline-flex items-center px-1.5 py-0.5 text-xs bg-slate-100 text-slate-600 rounded" data-tooltip="Common Weakness Enumeration - 通用弱点枚举">
+                                            CWE-521
+                                        </span>
+                                        <span class="tooltip inline-flex items-center px-1.5 py-0.5 text-xs bg-slate-100 text-slate-600 rounded" data-tooltip="NIST SP 800-53 控制项">
+                                            NIST IA-5
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Inline Assessment Panel (Hidden) -->
+                        <div id="assessment-v1.2.2" class="assessment-panel hidden" role="region" aria-label="V1.2.2 评估面板">
+                            <div class="p-3">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h4 class="font-medium text-slate-900 text-sm">快速评估 <span class="text-xs text-slate-500 font-normal">(快捷键: 1-4)</span></h4>
+                                    <button onclick="toggleAssessment('v1.2.2')" class="text-slate-400 hover:text-slate-600 p-1" aria-label="关闭评估面板">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <div class="flex items-center gap-2 mb-3" role="radiogroup" aria-label="评分选择">
+                                    <button class="quick-score" role="radio" aria-checked="false" data-score="0" onclick="selectScore(this, 0)" title="未实施 (0分) - 快捷键 1">0</button>
+                                    <button class="quick-score" role="radio" aria-checked="false" data-score="1" onclick="selectScore(this, 1)" title="部分实施 (1分) - 快捷键 2">1</button>
+                                    <button class="quick-score" role="radio" aria-checked="false" data-score="2" onclick="selectScore(this, 2)" title="基本实施 (2分) - 快捷键 3">2</button>
+                                    <button class="quick-score" role="radio" aria-checked="false" data-score="3" onclick="selectScore(this, 3)" title="完全实施 (3分) - 快捷键 4">3</button>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="note-v1.2.2" class="sr-only">评估备注</label>
+                                    <textarea id="note-v1.2.2" placeholder="添加评估备注（可选）..."
+                                        class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
+                                        rows="2"></textarea>
+                                </div>
+
+                                <div class="flex justify-end gap-2">
+                                    <button class="px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-200 rounded-lg transition-colors" onclick="toggleAssessment('v1.2.2')">
+                                        取消 <kbd>Esc</kbd>
+                                    </button>
+                                    <button class="px-3 py-1.5 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors" onclick="saveAssessment('v1.2.2')">
+                                        保存 <kbd>Enter</kbd>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Requirement Card 3 - Fully Assessed (Score 3) -->
+                    <article class="req-card assessed bg-white rounded-lg border border-slate-200" data-requirement-id="v1.2.3">
+                        <div class="p-3">
+                            <div class="flex items-start gap-3">
+                                <div class="flex flex-col items-center gap-1 shrink-0">
+                                    <span class="level-badge level-L3" title="Level 3 - 高级要求">L3</span>
+                                    <button class="w-7 h-7 rounded-full bg-blue-500 text-white flex items-center justify-center"
+                                            aria-label="已评估: 完全实施，点击修改"
+                                            onclick="toggleAssessment('v1.2.3')">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <div class="flex-1">
+                                            <div class="flex items-center gap-2 mb-0.5">
+                                                <code class="text-xs font-mono text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">V1.2.3</code>
+                                                <h3 class="font-semibold text-slate-900 text-sm">自适应认证</h3>
+                                            </div>
+                                            <p class="text-sm text-slate-600 line-clamp-2">
+                                                验证应用程序实现了基于风险的自适应认证机制，能够根据用户行为和设备风险动态调整认证要求。
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-2 flex items-center gap-3 flex-wrap">
+                                        <span class="score-badge score-3">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                            </svg>
+                                            完全实施 (3/3)
+                                        </span>
+                                        <button onclick="toggleAssessment('v1.2.3')" class="text-xs text-blue-600 hover:text-blue-700 font-medium ml-auto">
+                                            修改
+                                        </button>
+                                    </div>
+
+                                    <div class="flex items-center gap-1.5 mt-2 flex-wrap">
+                                        <span class="tooltip inline-flex items-center px-1.5 py-0.5 text-xs bg-slate-100 text-slate-600 rounded" data-tooltip="Common Weakness Enumeration - 通用弱点枚举">
+                                            CWE-287
+                                        </span>
+                                        <span class="tooltip inline-flex items-center px-1.5 py-0.5 text-xs bg-slate-100 text-slate-600 rounded" data-tooltip="NIST SP 800-53 控制项">
+                                            NIST IA-10
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Assessment Summary Bar -->
+    <div class="floating-bar" role="complementary" aria-label="评估摘要">
+        <div class="bg-slate-900 text-white px-4 py-2 rounded-2xl shadow-2xl flex items-center gap-4">
+            <div class="flex items-center gap-2">
+                <div class="relative w-8 h-8">
+                    <svg class="w-8 h-8 transform -rotate-90" aria-hidden="true">
+                        <circle cx="16" cy="16" r="13" stroke="#334155" stroke-width="3" fill="none"/>
+                        <circle cx="16" cy="16" r="13" stroke="#3b82f6" stroke-width="3" fill="none"
+                                stroke-dasharray="82" stroke-dashoffset="61" stroke-linecap="round" class="progress-ring-circle"/>
+                    </svg>
+                    <span class="absolute inset-0 flex items-center justify-center text-xs font-bold">25%</span>
+                </div>
+                <div class="text-xs">
+                    <div class="font-medium">12 / 50</div>
+                    <div class="text-slate-400">已评估</div>
+                </div>
+            </div>
+            <div class="w-px h-6 bg-slate-700"></div>
+            <div class="flex items-center gap-3 text-xs">
+                <div class="text-center">
+                    <div class="text-sm font-bold text-green-400">L2</div>
+                    <div class="text-slate-400">当前级别</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-sm font-bold">68%</div>
+                    <div class="text-slate-400">总体得分</div>
+                </div>
+            </div>
+            <div class="w-px h-6 bg-slate-700"></div>
+            <button class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 rounded-lg text-xs font-medium transition-colors">
+                查看详细报告
+            </button>
+        </div>
+    </div>
+
+    <!-- Keyboard shortcuts help -->
+    <div class="fixed bottom-4 right-4 text-xs text-slate-400">
+        <span class="hidden lg:inline">快捷键: <kbd>1</kbd>-<kbd>4</kbd> 评分 <kbd>Enter</kbd> 保存 <kbd>Esc</kbd> 关闭 <kbd>Tab</kbd> 切换</span>
+    </div>
+
+    <script>
+        // Toggle assessment panel
+        function toggleAssessment(id) {
+            const panel = document.getElementById('assessment-' + id);
+            const isHidden = panel.classList.contains('hidden');
+
+            // Close all other panels first
+            document.querySelectorAll('.assessment-panel').forEach(p => {
+                p.classList.add('hidden');
+            });
+
+            if (isHidden) {
+                panel.classList.remove('hidden');
+                // Focus on first score button for accessibility
+                const firstScore = panel.querySelector('.quick-score');
+                if (firstScore) firstScore.focus();
+            }
+        }
+
+        // Select score
+        function selectScore(btn, score) {
+            const container = btn.parentElement;
+            container.querySelectorAll('.quick-score').forEach(b => {
+                b.classList.remove('selected-0', 'selected-1', 'selected-2', 'selected-3');
+                b.setAttribute('aria-checked', 'false');
+            });
+            btn.classList.add('selected-' + score);
+            btn.setAttribute('aria-checked', 'true');
+
+            // Update status text
+            const statusText = container.querySelector('div:last-child span');
+            const statusMap = {
+                0: { text: '未实施', color: 'text-slate-600' },
+                1: { text: '部分实施', color: 'text-red-600' },
+                2: { text: '基本实施', color: 'text-amber-600' },
+                3: { text: '完全实施', color: 'text-green-600' }
+            };
+            statusText.textContent = statusMap[score].text;
+            statusText.className = 'font-medium ' + statusMap[score].color;
+        }
+
+        // Save assessment
+        function saveAssessment(id) {
+            // In real app, this would save to backend
+            toggleAssessment(id);
+            // Show success feedback
+            const card = document.querySelector(`[data-requirement-id="${id}"]`);
+            card.classList.add('assessed');
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Number keys 1-4 for scoring
+            if (e.key >= '1' && e.key <= '4') {
+                const openPanel = document.querySelector('.assessment-panel:not(.hidden)');
+                if (openPanel) {
+                    const scoreBtn = openPanel.querySelector(`[data-score="${e.key - 1}"]`);
+                    if (scoreBtn) {
+                        e.preventDefault();
+                        scoreBtn.click();
+                    }
+                }
+            }
+            // Enter to save
+            if (e.key === 'Enter' && !e.shiftKey) {
+                const openPanel = document.querySelector('.assessment-panel:not(.hidden)');
+                if (openPanel && document.activeElement.tagName !== 'TEXTAREA') {
+                    e.preventDefault();
+                    const saveBtn = openPanel.querySelector('button:last-child');
+                    if (saveBtn) saveBtn.click();
+                }
+            }
+            // Escape to close
+            if (e.key === 'Escape') {
+                const openPanel = document.querySelector('.assessment-panel:not(.hidden)');
+                if (openPanel) {
+                    e.preventDefault();
+                    const id = openPanel.id.replace('assessment-', '');
+                    toggleAssessment(id);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+{
+  "id": "guomi-sm",
+  "name": "National Cryptography Algorithm System",
+  "fullName": "China's Commercial Cryptography Algorithm System (SM2/SM3/SM4/SM9/ZUC)",
+  "version": "2012-2025",
+  "type": "standard",
+  "domain": "cryptography",
+  "description": "The self-developed commercial cryptographic algorithm system formulated by the China National Cryptography Administration includes the SM2 elliptic curve public key cryptography, SM3 hash algorithm, SM4 block cipher, SM9 identity-based cryptography, and ZUC stream cipher.",
+  "website": "https://www.oscca.gov.cn/",
+  "organization": "National Cryptography Administration",
+  "releaseDate": "2012-03-21",
+  "lastUpdated": "2025-01-01",
+  "language": "en",
+  "stats": {
+    "totalRequirements": 45
+  },
+  "categories": [
+    {
+      "id": "sm2",
+      "code": "SM2",
+      "name": "SM2 Elliptic Curve Public Key Cryptography Algorithm",
+      "description": "Asymmetric encryption algorithm based on elliptic curve cryptography, used for digital signatures, key exchange, and encryption",
+      "requirements": 12,
+      "subcategories": [
+        {
+          "id": "sm2-key-generation",
+          "code": "SM2-1",
+          "name": "Key Generation",
+          "description": "SM2 Key Pair Generation Requirements",
+          "requirements": [
+            {
+              "id": "sm2-1-1",
+              "code": "SM2-1.1",
+              "name": "Random number quality",
+              "description": "The SM2 key corresponds to a random number generated using a random number generator approved by the National Cryptography Administration.",
+              "level": "1"
+            },
+            {
+              "id": "sm2-1-2",
+              "code": "SM2-1.2",
+              "name": "Private key range",
+              "description": "A private key is an integer greater than or equal to 1 and less than n-1.",
+              "level": "1"
+            },
+            {
+              "id": "sm2-1-3",
+              "code": "SM2-1.3",
+              "name": "Public key computation",
+              "description": "The public key is a multiple of the base point G, obtained by elliptic curve point multiplication.",
+              "level": "1"
+            }
+          ]
+        },
+        {
+          "id": "sm2-digital-signature",
+          "code": "SM2-2",
+          "name": "Digital Signature",
+          "description": "SM2 Digital Signature Algorithm Requirements",
+          "requirements": [
+            {
+              "id": "sm2-2-1",
+              "code": "SM2-2.1",
+              "name": "Signature generation",
+              "description": "The signer uses a private key to sign the message, generating the (r, s) signature value.",
+              "level": "1"
+            },
+            {
+              "id": "sm2-2-2",
+              "code": "SM2-2.2",
+              "name": "Signature Verification",
+              "description": "The verifier uses the public key to verify the signature and confirm its validity.",
+              "level": "1"
+            },
+            {
+              "id": "sm2-2-3",
+              "code": "SM2-2.3",
+              "name": "Collision resistance",
+              "description": "The SM2 signature algorithm has collision resistance and prevents signature forgery.",
+              "level": "2"
+            }
+          ]
+        },
+        {
+          "id": "sm2-key-exchange",
+          "code": "SM2-3",
+          "name": "Key Exchange",
+          "description": "SM2 Key Exchange Protocol Requirements",
+          "requirements": [
+            {
+              "id": "sm2-3-1",
+              "code": "SM2-3.1",
+              "name": "Two-way negotiation",
+              "description": "The SM2 key exchange protocol allows two parties to negotiate a shared key over an insecure channel.",
+              "level": "1"
+            },
+            {
+              "id": "sm2-3-2",
+              "code": "SM2-3.2",
+              "name": "Forward safety",
+              "description": "Key exchange has forward secrecy, meaning that even if long-term private keys are compromised, the security of past session keys remains unaffected.",
+              "level": "2"
+            }
+          ]
+        },
+        {
+          "id": "sm2-encryption",
+          "code": "SM2-4",
+          "name": "Public key encryption",
+          "description": "Requirements for the SM2 Public Key Encryption Algorithm",
+          "requirements": [
+            {
+              "id": "sm2-4-1",
+              "code": "SM2-4.1",
+              "name": "Encryption Process",
+              "description": "Encrypt data using the recipient's public key; only the entity holding the corresponding private key can decrypt it.",
+              "level": "1"
+            },
+            {
+              "id": "sm2-4-2",
+              "code": "SM2-4.2",
+              "name": "Key Encapsulation",
+              "description": "SM2 can be used to encapsulate symmetric keys, achieving the digital envelope function.",
+              "level": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sm3",
+      "code": "SM3",
+      "name": "SM3 Cryptographic Hash Algorithm",
+      "description": "A hash algorithm that outputs a 256-bit digest, used for data integrity verification and digital signatures",
+      "requirements": 8,
+      "subcategories": [
+        {
+          "id": "sm3-hash-computation",
+          "code": "SM3-1",
+          "name": "Hash calculation",
+          "description": "SM3 Hash Calculation Requirements",
+          "requirements": [
+            {
+              "id": "sm3-1-1",
+              "code": "SM3-1.1",
+              "name": "Output Length",
+              "description": "The SM3 algorithm outputs a 256-bit (32-byte) hash value.",
+              "level": "1"
+            },
+            {
+              "id": "sm3-1-2",
+              "code": "SM3-1.2",
+              "name": "Input Limit",
+              "description": "The input message length is less than 2^64 bits.",
+              "level": "1"
+            },
+            {
+              "id": "sm3-1-3",
+              "code": "SM3-1.3",
+              "name": "Avalanche effect",
+              "description": "Small changes in input lead to significantly different outputs, meeting the requirements of cryptographic hash functions.",
+              "level": "2"
+            }
+          ]
+        },
+        {
+          "id": "sm3-applications",
+          "code": "SM3-2",
+          "name": "Application scenario",
+          "description": "SM3 Algorithm Application Requirements",
+          "requirements": [
+            {
+              "id": "sm3-2-1",
+              "code": "SM3-2.1",
+              "name": "Data integrity",
+              "description": "Use SM3 to verify data integrity and detect data tampering.",
+              "level": "1"
+            },
+            {
+              "id": "sm3-2-2",
+              "code": "SM3-2.2",
+              "name": "Digital Signature",
+              "description": "SM3 is used for message digest calculation in digital signatures.",
+              "level": "1"
+            },
+            {
+              "id": "sm3-2-3",
+              "code": "SM3-2.3",
+              "name": "HMAC",
+              "description": "HMAC based on SM3 is used for message authentication.",
+              "level": "2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sm4",
+      "code": "SM4",
+      "name": "SM4 block cipher algorithm",
+      "description": "A symmetric encryption algorithm with 128-bit blocks and a 128-bit key, supporting multiple modes of operation",
+      "requirements": 15,
+      "subcategories": [
+        {
+          "id": "sm4-algorithm",
+          "code": "SM4-1",
+          "name": "Fundamentals of Algorithms",
+          "description": "Basic Requirements of the SM4 Algorithm",
+          "requirements": [
+            {
+              "id": "sm4-1-1",
+              "code": "SM4-1.1",
+              "name": "Group length",
+              "description": "The block length of SM4 is 128 bits.",
+              "level": "1"
+            },
+            {
+              "id": "sm4-1-2",
+              "code": "SM4-1.2",
+              "name": "Key length",
+              "description": "The SM4 key length is 128 bits.",
+              "level": "1"
+            },
+            {
+              "id": "sm4-1-3",
+              "code": "SM4-1.3",
+              "name": "Number of rounds",
+              "description": "SM4 uses a 32-round non-linear iterative structure.",
+              "level": "1"
+            }
+          ]
+        },
+        {
+          "id": "sm4-modes",
+          "code": "SM4-2",
+          "name": "Work mode",
+          "description": "SM4 Operating Mode Requirements",
+          "requirements": [
+            {
+              "id": "sm4-2-1",
+              "code": "SM4-2.1",
+              "name": "ECB mode",
+              "description": "Electronic codebook mode, where each data block is encrypted independently. Not recommended for encrypting large amounts of data.",
+              "level": "1"
+            },
+            {
+              "id": "sm4-2-2",
+              "code": "SM4-2.2",
+              "name": "CBC mode",
+              "description": "Cipher Block Chaining mode, where each plaintext block is XORed with the previous ciphertext block before being encrypted.",
+              "level": "1"
+            },
+            {
+              "id": "sm4-2-3",
+              "code": "SM4-2.3",
+              "name": "CTR mode",
+              "description": "Counter mode converts block ciphers into stream ciphers and supports parallel encryption.",
+              "level": "2"
+            },
+            {
+              "id": "sm4-2-4",
+              "code": "SM4-2.4",
+              "name": "GCM mode",
+              "description": "The Galois/Counter Mode (GCM) provides encryption and authentication functions and is the recommended AEAD mode.",
+              "level": "2"
+            }
+          ]
+        },
+        {
+          "id": "sm4-applications",
+          "code": "SM4-3",
+          "name": "Application scenario",
+          "description": "SM4 Algorithm Application Requirements",
+          "requirements": [
+            {
+              "id": "sm4-3-1",
+              "code": "SM4-3.1",
+              "name": "Data Encryption",
+              "description": "Use SM4 to encrypt sensitive data and protect data confidentiality.",
+              "level": "1"
+            },
+            {
+              "id": "sm4-3-2",
+              "code": "SM4-3.2",
+              "name": "Communication Encryption",
+              "description": "SM4 is used for encrypting communication data, such as symmetric encryption in TLS/SSL.",
+              "level": "1"
+            },
+            {
+              "id": "sm4-3-3",
+              "code": "SM4-3.3",
+              "name": "Storage Encryption",
+              "description": "SM4 is used for database encryption, file encryption, and other storage scenarios.",
+              "level": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sm9",
+      "code": "SM9",
+      "name": "SM9 Identity-Based Cryptographic Algorithm",
+      "description": "Identity-based cryptographic algorithms can achieve encryption and signature without the need for digital certificates.",
+      "requirements": 10,
+      "subcategories": [
+        {
+          "id": "sm9-basics",
+          "code": "SM9-1",
+          "name": "Fundamentals of Algorithms",
+          "description": "Basic Requirements of the SM9 Algorithm",
+          "requirements": [
+            {
+              "id": "sm9-1-1",
+              "code": "SM9-1.1",
+              "name": "Identifier as public key",
+              "description": "The user's identifier (such as an email address) is used directly as the public key, without the need for a digital certificate.",
+              "level": "1"
+            },
+            {
+              "id": "sm9-1-2",
+              "code": "SM9-1.2",
+              "name": "Private Key Generation Center",
+              "description": "SM9 requires a trusted private key generation center (KGC) to generate private keys for users.",
+              "level": "1"
+            }
+          ]
+        },
+        {
+          "id": "sm9-functions",
+          "code": "SM9-2",
+          "name": "Algorithm Function",
+          "description": "SM9 Algorithm Functional Requirements",
+          "requirements": [
+            {
+              "id": "sm9-2-1",
+              "code": "SM9-2.1",
+              "name": "Digital Signature",
+              "description": "The SM9 digital signature algorithm allows users to generate signatures using their own identity and private key.",
+              "level": "1"
+            },
+            {
+              "id": "sm9-2-2",
+              "code": "SM9-2.2",
+              "name": "Key Exchange",
+              "description": "The SM9 key exchange protocol allows two parties to negotiate a shared key using their respective identities.",
+              "level": "1"
+            },
+            {
+              "id": "sm9-2-3",
+              "code": "SM9-2.3",
+              "name": "Key Encapsulation",
+              "description": "The SM9 key encapsulation mechanism uses the recipient's identity to encrypt a random key.",
+              "level": "1"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

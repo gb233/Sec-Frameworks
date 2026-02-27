@@ -1,0 +1,676 @@
+{
+  "id": "nist-csf-2.0",
+  "name": "NIST CSF 2.0",
+  "fullName": "NIST Cybersecurity Framework 2.0",
+  "version": "2.0",
+  "type": "standard",
+  "domain": "cybersecurity",
+  "description": "The cybersecurity framework provides a common language and systematic approach to managing cybersecurity risks. CSF 2.0 expands its scope from critical infrastructure to all organizations and adds a new governance function.",
+  "website": "https://www.nist.gov/cyberframework",
+  "organization": "NIST",
+  "releaseDate": "2024-02-26",
+  "lastUpdated": "2026-02-26",
+  "language": "en",
+  "stats": {
+    "totalRequirements": 52,
+    "totalCategories": 6,
+    "totalSubcategories": 22,
+    "level1": 52,
+    "level2": 0,
+    "level3": 0
+  },
+  "categories": [
+    {
+      "id": "detect",
+      "code": "DETECT",
+      "name": "Detect",
+      "description": "Detect requirements.",
+      "requirements": 4,
+      "subcategories": [
+        {
+          "id": "adverse-event-analysis",
+          "code": "ADVERSE_EVENT_ANALYSIS",
+          "name": "Adverse Event Analysis",
+          "description": "Potentially adverse events are analyzed to better understand associated activities",
+          "requirements": [
+            {
+              "id": "de-ae-02-805",
+              "code": "DE.AE-02",
+              "name": "Potentially adverse events are analyzed to better understand associated activities",
+              "description": "Potentially adverse events are analyzed to better understand associated activities\n\nCriteria: Ex1: Use security information and event management (SIEM) or other tools to continuously monitor log events for known malicious and suspicious activity | Ex2: Utilize up-to-date cyber threat intelligence in log analysis tools to improve detection accuracy and characterize threat actors, their methods, and indicators of compromise | Ex3: Regularly conduct manual reviews of log events for technologies that cannot be sufficiently monitored through automation | Ex4: Use log analysis tools to generate reports on their findings",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "adverse-event-analysis-805-805",
+              "code": "ADVERSE.EVENT.ANALYSIS.805",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "Potentially adverse events are analyzed to better understand associated activities",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        },
+        {
+          "id": "continuous-monitoring",
+          "code": "CONTINUOUS_MONITORING",
+          "name": "Continuous Monitoring",
+          "description": "Networks and network services are monitored to find potentially adverse events",
+          "requirements": [
+            {
+              "id": "de-cm-01-800",
+              "code": "DE.CM-01",
+              "name": "Networks and network services are monitored to find potentially adverse events",
+              "description": "Networks and network services are monitored to find potentially adverse events\n\nCriteria: Ex1: Monitor DNS, BGP, and other network services for adverse events | Ex2: Monitor wired and wireless networks for connections from unauthorized endpoints | Ex3: Monitor facilities for unauthorized or rogue wireless networks | Ex4: Compare actual network flows against baselines to detect deviations | Ex5: Monitor network communications to identify changes in security postures for zero trust purposes",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "continuous-monitoring-800-800",
+              "code": "CONTINUOUS.MONITORING.800",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "Networks and network services are monitored to find potentially adverse events",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "govern",
+      "code": "GOVERN",
+      "name": "Govern",
+      "description": "Govern requirements.",
+      "requirements": 20,
+      "subcategories": [
+        {
+          "id": "organizational-context",
+          "code": "ORGANIZATIONAL_CONTEXT",
+          "name": "Organizational Context",
+          "description": "Legal, regulatory, and contractual requirements regarding cybersecurity - including privacy and civil liberties obligations - are understood and managed",
+          "requirements": [
+            {
+              "id": "gv-oc-03-728",
+              "code": "GV.OC-03",
+              "name": "Legal, regulatory, and contractual requirements regarding cybersecurity - including privacy and civil liberties obligations - are understood and managed",
+              "description": "Legal, regulatory, and contractual requirements regarding cybersecurity - including privacy and civil liberties obligations - are understood and managed\n\nCriteria: Ex1: Determine a process to track and manage legal and regulatory requirements regarding protection of individuals’ information (e.g., Health Insurance Portability and Accountability Act, California Consumer Privacy Act, General Data Protection Regulation) | Ex2: Determine a process to track and manage contractual requirements for cybersecurity management of supplier, customer, and partner information | Ex3: Align the organization’s cybersecurity strategy with legal, regulatory, and contractual requirements",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "legal-regulatory-and-contractual-requirements-728-728",
+              "code": "LEGAL.REGULATORY.AND.CONTRACTUAL.REQUIREMENTS.728",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "Legal, regulatory, and contractual requirements regarding cybersecurity - including privacy and civil liberties obligations - are understood and managed",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "gv-oc-01-726",
+              "code": "GV.OC-01",
+              "name": "The organizational mission is understood and informs cybersecurity risk management",
+              "description": "The organizational mission is understood and informs cybersecurity risk management\n\nCriteria: Ex1: Share the organization’s mission (e.g., through vision and mission statements, marketing, and service strategies) to provide a basis for identifying risks that may impede that mission",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "organizational-mission-726-726",
+              "code": "ORGANIZATIONAL.MISSION.726",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "The organizational mission is understood and informs cybersecurity risk management",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "gv-oc-05-730",
+              "code": "GV.OC-05",
+              "name": "Outcomes, capabilities, and services that the organization depends on are understood and communicated",
+              "description": "Outcomes, capabilities, and services that the organization depends on are understood and communicated\n\nCriteria: Ex1: Create an inventory of the organization’s dependencies on external resources (e.g., facilities, cloud-based hosting providers) and their relationships to organizational assets and business functions | Ex2: Identify and document external dependencies that are potential points of failure for the organization’s critical capabilities and services, and share that information with appropriate personnel",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "organizational-service-dependencies-730-730",
+              "code": "ORGANIZATIONAL.SERVICE.DEPENDENCIES.730",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "Outcomes, capabilities, and services that the organization depends on are understood and communicated",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "gv-oc-02-727",
+              "code": "GV.OC-02",
+              "name": "Internal and external stakeholders are understood, and their needs and expectations regarding cybersecurity risk management are understood and considered",
+              "description": "Internal and external stakeholders are understood, and their needs and expectations regarding cybersecurity risk management are understood and considered\n\nCriteria: Ex1: Identify relevant internal stakeholders and their cybersecurity-related expectations (e.g., performance and risk expectations of officers, directors, and advisors; cultural expectations of employees) | Ex2: Identify relevant external stakeholders and their cybersecurity-related expectations (e.g., privacy expectations of customers, business expectations of partnerships, compliance expectations of regulators, ethics expectations of society)",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "stakeholder-risk-management-expectations-727-727",
+              "code": "STAKEHOLDER.RISK.MANAGEMENT.EXPECTATIONS.727",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "Internal and external stakeholders are understood, and their needs and expectations regarding cybersecurity risk management are understood and considered",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "gv-oc-04-729",
+              "code": "GV.OC-04",
+              "name": "Critical objectives, capabilities, and services that stakeholders depend on or expect from the organization are understood and communicated",
+              "description": "Critical objectives, capabilities, and services that stakeholders depend on or expect from the organization are understood and communicated\n\nCriteria: Ex1: Establish criteria for determining the criticality of capabilities and services as viewed by internal and external stakeholders | Ex2: Determine (e.g., from a business impact analysis) assets and business operations that are vital to achieving mission objectives and the potential impact of a loss (or partial loss) of such operations | Ex3: Establish and communicate resilience objectives (e.g., recovery time objectives) for delivering critical capabilities and services in various operating states (e.g., under attack, during recovery, normal operation)",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "stakeholder-service-expectations-729-729",
+              "code": "STAKEHOLDER.SERVICE.EXPECTATIONS.729",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "Critical objectives, capabilities, and services that stakeholders depend on or expect from the organization are understood and communicated",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        },
+        {
+          "id": "oversight",
+          "code": "OVERSIGHT",
+          "name": "Oversight",
+          "description": "Cybersecurity risk management strategy outcomes are reviewed to inform and adjust strategy and direction",
+          "requirements": [
+            {
+              "id": "gv-ov-01-744",
+              "code": "GV.OV-01",
+              "name": "Cybersecurity risk management strategy outcomes are reviewed to inform and adjust strategy and direction",
+              "description": "Cybersecurity risk management strategy outcomes are reviewed to inform and adjust strategy and direction\n\nCriteria: Ex1: Measure how well the risk management strategy and risk results have helped leaders make decisions and achieve organizational objectives | Ex2: Examine whether cybersecurity risk strategies that impede operations or innovation should be adjusted",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "oversight-744-744",
+              "code": "OVERSIGHT.744",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "Cybersecurity risk management strategy outcomes are reviewed to inform and adjust strategy and direction",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        },
+        {
+          "id": "policies-processes-and-procedures",
+          "code": "POLICIES_PROCESSES_AND_PROCEDURES",
+          "name": "Policies, Processes, and Procedures",
+          "description": "Policy for managing cybersecurity risks is established based on organizational context, cybersecurity strategy, and priorities and is communicated and enforced",
+          "requirements": [
+            {
+              "id": "gv-po-01-742",
+              "code": "GV.PO-01",
+              "name": "Policy for managing cybersecurity risks is established based on organizational context, cybersecurity strategy, and priorities and is communicated and enforced",
+              "description": "Policy for managing cybersecurity risks is established based on organizational context, cybersecurity strategy, and priorities and is communicated and enforced\n\nCriteria: Ex1: Create, disseminate, and maintain an understandable, usable risk management policy with statements of management intent, expectations, and direction | Ex2: Periodically review policy and supporting processes and procedures to ensure that they align with risk management strategy objectives and priorities, as well as the high-level direction of the cybersecurity policy | Ex3: Require approval from senior management on policy | Ex4: Communicate cybersecurity risk management policy and supporting processes and procedures across the organization | Ex5: Require personnel to acknowledge receipt of policy when first hired, annually, and whenever policy is updated",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "gv-po-01-742-742",
+              "code": "GV.PO-01.742",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "Policy for managing cybersecurity risks is established based on organizational context, cybersecurity strategy, and priorities and is communicated and enforced",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        },
+        {
+          "id": "risk-management-strategy",
+          "code": "RISK_MANAGEMENT_STRATEGY",
+          "name": "Risk Management Strategy",
+          "description": "Risk management objectives are established and agreed to by organizational stakeholders",
+          "requirements": [
+            {
+              "id": "gv-rm-01-731",
+              "code": "GV.RM-01",
+              "name": "Risk management objectives are established and agreed to by organizational stakeholders",
+              "description": "Risk management objectives are established and agreed to by organizational stakeholders\n\nCriteria: Ex1: Update near-term and long-term cybersecurity risk management objectives as part of annual strategic planning and when major changes occur | Ex2: Establish measurable objectives for cybersecurity risk management (e.g., manage the quality of user training, ensure adequate risk protection for industrial control systems) | Ex3: Senior leaders agree about cybersecurity objectives and use them for measuring and managing risk and performance",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "risk-management-strategy-731-731",
+              "code": "RISK.MANAGEMENT.STRATEGY.731",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "Risk management objectives are established and agreed to by organizational stakeholders",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        },
+        {
+          "id": "roles-responsibilities-and-authorities",
+          "code": "ROLES_RESPONSIBILITIES_AND_AUTHORITIES",
+          "name": "Roles, Responsibilities, and Authorities",
+          "description": "Organizational leadership is responsible and accountable for cybersecurity risk and fosters a culture that is risk-aware, ethical, and continually improving",
+          "requirements": [
+            {
+              "id": "gv-rr-01-738",
+              "code": "GV.RR-01",
+              "name": "Organizational leadership is responsible and accountable for cybersecurity risk and fosters a culture that is risk-aware, ethical, and continually improving",
+              "description": "Organizational leadership is responsible and accountable for cybersecurity risk and fosters a culture that is risk-aware, ethical, and continually improving\n\nCriteria: Ex1: Leaders (e.g., directors) agree on their roles and responsibilities in developing, implementing, and assessing the organization’s cybersecurity strategy | Ex2: Share leaders’ expectations regarding a secure and ethical culture, especially when current events present the opportunity to highlight positive or negative examples of cybersecurity risk management | Ex3: Leaders direct the CISO to maintain a comprehensive cybersecurity risk strategy and review and update it at least annually and after major events | Ex4: Conduct reviews to ensure adequate authority and coordination among those responsible for managing cybersecurity risk",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "roles-responsibilities-and-authorities-738-738",
+              "code": "ROLES.RESPONSIBILITIES.AND.AUTHORITIES.738",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "Organizational leadership is responsible and accountable for cybersecurity risk and fosters a culture that is risk-aware, ethical, and continually improving",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        },
+        {
+          "id": "supply-chain-risk-management",
+          "code": "SUPPLY_CHAIN_RISK_MANAGEMENT",
+          "name": "Supply Chain Risk Management",
+          "description": "A cybersecurity supply chain risk management program, strategy, objectives, policies, and processes are established and agreed to by organizational stakeholders",
+          "requirements": [
+            {
+              "id": "gv-sc-01-747",
+              "code": "GV.SC-01",
+              "name": "A cybersecurity supply chain risk management program, strategy, objectives, policies, and processes are established and agreed to by organizational stakeholders",
+              "description": "A cybersecurity supply chain risk management program, strategy, objectives, policies, and processes are established and agreed to by organizational stakeholders\n\nCriteria: Ex1: Establish a strategy that expresses the objectives of the cybersecurity supply chain risk management program | Ex2: Develop the cybersecurity supply chain risk management program, including a plan (with milestones), policies, and procedures that guide implementation and improvement of the program, and share the policies and procedures with the organizational stakeholders | Ex3: Develop and implement program processes based on the strategy, objectives, policies, and procedures that are agreed upon and performed by the organizational stakeholders | Ex4: Establish a cross-organizational mechanism that ensures alignment between functions that contribute to cybersecurity supply chain risk management, such as cybersecurity, IT, operations, legal, human resources, and engineering",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "supply-chain-risk-management-747-747",
+              "code": "SUPPLY.CHAIN.RISK.MANAGEMENT.747",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "A cybersecurity supply chain risk management program, strategy, objectives, policies, and processes are established and agreed to by organizational stakeholders",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identify",
+      "code": "IDENTIFY",
+      "name": "Identify",
+      "description": "Identify requirements.",
+      "requirements": 6,
+      "subcategories": [
+        {
+          "id": "asset-management",
+          "code": "ASSET_MANAGEMENT",
+          "name": "Asset Management",
+          "description": "Inventories of hardware managed by the organization are maintained",
+          "requirements": [
+            {
+              "id": "id-am-01-757",
+              "code": "ID.AM-01",
+              "name": "Inventories of hardware managed by the organization are maintained",
+              "description": "Inventories of hardware managed by the organization are maintained\n\nCriteria: Ex1: Maintain inventories for all types of hardware, including IT, IoT, OT, and mobile devices | Ex2: Constantly monitor networks to detect new hardware and automatically update inventories",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "asset-management-757-757",
+              "code": "ASSET.MANAGEMENT.757",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "Inventories of hardware managed by the organization are maintained",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        },
+        {
+          "id": "improvement",
+          "code": "IMPROVEMENT",
+          "name": "Improvement",
+          "description": "Improvements are identified from evaluations",
+          "requirements": [
+            {
+              "id": "id-im-01-774",
+              "code": "ID.IM-01",
+              "name": "Improvements are identified from evaluations",
+              "description": "Improvements are identified from evaluations\n\nCriteria: Ex1: Perform self-assessments of critical services that take current threats and TTPs into consideration | Ex2: Invest in third-party assessments or independent audits of the effectiveness of the organization’s cybersecurity program to identify areas that need improvement | Ex3: Constantly evaluate compliance with selected cybersecurity requirements through automated means",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "improvement-774-774",
+              "code": "IMPROVEMENT.774",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "Improvements are identified from evaluations",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        },
+        {
+          "id": "risk-assessment",
+          "code": "RISK_ASSESSMENT",
+          "name": "Risk Assessment",
+          "description": "Vulnerabilities in assets are identified, validated, and recorded",
+          "requirements": [
+            {
+              "id": "id-ra-01-764",
+              "code": "ID.RA-01",
+              "name": "Vulnerabilities in assets are identified, validated, and recorded",
+              "description": "Vulnerabilities in assets are identified, validated, and recorded\n\nCriteria: Ex1: Use vulnerability management technologies to identify unpatched and misconfigured software | Ex2: Assess network and system architectures for design and implementation weaknesses that affect cybersecurity | Ex3: Review, analyze, or test organization-developed software to identify design, coding, and default configuration vulnerabilities | Ex4: Assess facilities that house critical computing assets for physical vulnerabilities and resilience issues | Ex5: Monitor sources of cyber threat intelligence for information on new vulnerabilities in products and services | Ex6: Review processes and procedures for weaknesses that could be exploited to affect cybersecurity",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "risk-assessment-764-764",
+              "code": "RISK.ASSESSMENT.764",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "Vulnerabilities in assets are identified, validated, and recorded",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protect",
+      "code": "PROTECT",
+      "name": "Protect",
+      "description": "Protect requirements.",
+      "requirements": 10,
+      "subcategories": [
+        {
+          "id": "awareness-and-training",
+          "code": "AWARENESS_AND_TRAINING",
+          "name": "Awareness and Training",
+          "description": "Personnel are provided with awareness and training so that they possess the knowledge and skills to perform general tasks with cybersecurity risks in mind",
+          "requirements": [
+            {
+              "id": "pr-at-01-784",
+              "code": "PR.AT-01",
+              "name": "Personnel are provided with awareness and training so that they possess the knowledge and skills to perform general tasks with cybersecurity risks in mind",
+              "description": "Personnel are provided with awareness and training so that they possess the knowledge and skills to perform general tasks with cybersecurity risks in mind\n\nCriteria: Ex1: Provide basic cybersecurity awareness and training to employees, contractors, partners, suppliers, and all other users of the organization’s non-public resources | Ex2: Train personnel to recognize social engineering attempts and other common attacks, report attacks and suspicious activity, comply with acceptable use policies, and perform basic cyber hygiene tasks (e.g., patching software, choosing passwords, protecting credentials) | Ex3: Explain the consequences of cybersecurity policy violations, both to individual users and the organization as a whole | Ex4: Periodically assess or test users on their understanding of basic cybersecurity practices | Ex5: Require annual refreshers to reinforce existing practices and introduce new practices",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "pr-at-01-784-784",
+              "code": "PR.AT-01.784",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "Personnel are provided with awareness and training so that they possess the knowledge and skills to perform general tasks with cybersecurity risks in mind",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        },
+        {
+          "id": "data-security",
+          "code": "DATA_SECURITY",
+          "name": "Data Security",
+          "description": "The confidentiality, integrity, and availability of data-at-rest are protected",
+          "requirements": [
+            {
+              "id": "pr-ds-01-786",
+              "code": "PR.DS-01",
+              "name": "The confidentiality, integrity, and availability of data-at-rest are protected",
+              "description": "The confidentiality, integrity, and availability of data-at-rest are protected\n\nCriteria: Ex1: Use encryption, digital signatures, and cryptographic hashes to protect the confidentiality and integrity of stored data in files, databases, virtual machine disk images, container images, and other resources | Ex2: Use full disk encryption to protect data stored on user endpoints | Ex3: Confirm the integrity of software by validating signatures | Ex4: Restrict the use of removable media to prevent data exfiltration | Ex5: Physically secure removable media containing unencrypted sensitive information, such as within locked offices or file cabinets",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "data-security-786-786",
+              "code": "DATA.SECURITY.786",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "The confidentiality, integrity, and availability of data-at-rest are protected",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        },
+        {
+          "id": "identity-management-authentication-and-access-control",
+          "code": "IDENTITY_MANAGEMENT_AUTHENTICATION_AND_ACCESS_CONTROL",
+          "name": "Identity Management, Authentication, and Access Control",
+          "description": "Identities and credentials for authorized users, services, and hardware are managed by the organization",
+          "requirements": [
+            {
+              "id": "pr-aa-01-778",
+              "code": "PR.AA-01",
+              "name": "Identities and credentials for authorized users, services, and hardware are managed by the organization",
+              "description": "Identities and credentials for authorized users, services, and hardware are managed by the organization\n\nCriteria: Ex1: Initiate requests for new access or additional access for employees, contractors, and others, and track, review, and fulfill the requests, with permission from system or data owners when needed | Ex2: Issue, manage, and revoke cryptographic certificates and identity tokens, cryptographic keys (i.e., key management), and other credentials | Ex3: Select a unique identifier for each device from immutable hardware characteristics or an identifier securely provisioned to the device | Ex4: Physically label authorized hardware with an identifier for inventory and servicing purposes",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "identity-management-authentication-and-access-control-778-778",
+              "code": "IDENTITY.MANAGEMENT.AUTHENTICATION.AND.ACCESS.CONTROL.778",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "Identities and credentials for authorized users, services, and hardware are managed by the organization",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        },
+        {
+          "id": "platform-security",
+          "code": "PLATFORM_SECURITY",
+          "name": "Platform Security",
+          "description": "Configuration management practices are established and applied",
+          "requirements": [
+            {
+              "id": "pr-ps-01-790",
+              "code": "PR.PS-01",
+              "name": "Configuration management practices are established and applied",
+              "description": "Configuration management practices are established and applied\n\nCriteria: Ex1: Establish, test, deploy, and maintain hardened baselines that enforce the organization’s cybersecurity policies and provide only essential capabilities (i.e., principle of least functionality) | Ex2: Review all default configuration settings that may potentially impact cybersecurity when installing or upgrading software | Ex3: Monitor implemented software for deviations from approved baselines",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "platform-security-790-790",
+              "code": "PLATFORM.SECURITY.790",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "Configuration management practices are established and applied",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        },
+        {
+          "id": "technology-infrastructure-resilience",
+          "code": "TECHNOLOGY_INFRASTRUCTURE_RESILIENCE",
+          "name": "Technology Infrastructure Resilience",
+          "description": "Networks and environments are protected from unauthorized logical access and usage",
+          "requirements": [
+            {
+              "id": "pr-ir-01-796",
+              "code": "PR.IR-01",
+              "name": "Networks and environments are protected from unauthorized logical access and usage",
+              "description": "Networks and environments are protected from unauthorized logical access and usage\n\nCriteria: Ex1: Logically segment organization networks and cloud-based platforms according to trust boundaries and platform types (e.g., IT, IoT, OT, mobile, guests), and permit required communications only between segments | Ex2: Logically segment organization networks from external networks, and permit only necessary communications to enter the organization’s networks from the external networks | Ex3: Implement zero trust architectures to restrict network access to each resource to the minimum necessary | Ex4: Check the cyber health of endpoints before allowing them to access and use production resources",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "technology-infrastructure-resilience-796-796",
+              "code": "TECHNOLOGY.INFRASTRUCTURE.RESILIENCE.796",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "Networks and environments are protected from unauthorized logical access and usage",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recover",
+      "code": "RECOVER",
+      "name": "Recover",
+      "description": "Recover requirements.",
+      "requirements": 4,
+      "subcategories": [
+        {
+          "id": "incident-recovery-communication",
+          "code": "INCIDENT_RECOVERY_COMMUNICATION",
+          "name": "Incident Recovery Communication",
+          "description": "Recovery activities and progress in restoring operational capabilities are communicated to designated internal and external stakeholders",
+          "requirements": [
+            {
+              "id": "rc-co-03-830",
+              "code": "RC.CO-03",
+              "name": "Recovery activities and progress in restoring operational capabilities are communicated to designated internal and external stakeholders",
+              "description": "Recovery activities and progress in restoring operational capabilities are communicated to designated internal and external stakeholders\n\nCriteria: Ex1: Securely share recovery information, including restoration progress, consistent with response plans and information sharing agreements | Ex2: Regularly update senior leadership on recovery status and restoration progress for major incidents | Ex3: Follow the rules and protocols defined in contracts for incident information sharing between the organization and its suppliers | Ex4: Coordinate crisis communication between the organization and its critical suppliers",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "rc-co-03-830-830",
+              "code": "RC.CO-03.830",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "Recovery activities and progress in restoring operational capabilities are communicated to designated internal and external stakeholders",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        },
+        {
+          "id": "incident-recovery-plan-execution",
+          "code": "INCIDENT_RECOVERY_PLAN_EXECUTION",
+          "name": "Incident Recovery Plan Execution",
+          "description": "The recovery portion of the incident response plan is executed once initiated from the incident response process",
+          "requirements": [
+            {
+              "id": "rc-rp-01-824",
+              "code": "RC.RP-01",
+              "name": "The recovery portion of the incident response plan is executed once initiated from the incident response process",
+              "description": "The recovery portion of the incident response plan is executed once initiated from the incident response process\n\nCriteria: Ex1: Begin recovery procedures during or after incident response processes | Ex2: Make all individuals with recovery responsibilities aware of the plans for recovery and the authorizations required to implement each aspect of the plans",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "incident-recovery-plan-execution-824-824",
+              "code": "INCIDENT.RECOVERY.PLAN.EXECUTION.824",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "The recovery portion of the incident response plan is executed once initiated from the incident response process",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "respond",
+      "code": "RESPOND",
+      "name": "Respond",
+      "description": "Respond requirements.",
+      "requirements": 8,
+      "subcategories": [
+        {
+          "id": "incident-analysis",
+          "code": "INCIDENT_ANALYSIS",
+          "name": "Incident Analysis",
+          "description": "Analysis is performed to establish what has taken place during an incident and the root cause of the incident",
+          "requirements": [
+            {
+              "id": "rs-an-03-816",
+              "code": "RS.AN-03",
+              "name": "Analysis is performed to establish what has taken place during an incident and the root cause of the incident",
+              "description": "Analysis is performed to establish what has taken place during an incident and the root cause of the incident\n\nCriteria: Ex1: Determine the sequence of events that occurred during the incident and which assets and resources were involved in each event | Ex2: Attempt to determine what vulnerabilities, threats, and threat actors were directly or indirectly involved in the incident | Ex3: Analyze the incident to find the underlying, systemic root causes | Ex4: Check any cyber deception technology for additional information on attacker behavior",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "incident-analysis-816-816",
+              "code": "INCIDENT.ANALYSIS.816",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "Analysis is performed to establish what has taken place during an incident and the root cause of the incident",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        },
+        {
+          "id": "incident-management",
+          "code": "INCIDENT_MANAGEMENT",
+          "name": "Incident Management",
+          "description": "The incident response plan is executed in coordination with relevant third parties once an incident is declared",
+          "requirements": [
+            {
+              "id": "rs-ma-01-811",
+              "code": "RS.MA-01",
+              "name": "The incident response plan is executed in coordination with relevant third parties once an incident is declared",
+              "description": "The incident response plan is executed in coordination with relevant third parties once an incident is declared\n\nCriteria: Ex1: Detection technologies automatically report confirmed incidents | Ex2: Request incident response assistance from the organization’s incident response outsourcer | Ex3: Designate an incident lead for each incident | Ex4: Initiate execution of additional cybersecurity plans as needed to support incident response (for example, business continuity and disaster recovery)",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "incident-management-811-811",
+              "code": "INCIDENT.MANAGEMENT.811",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "The incident response plan is executed in coordination with relevant third parties once an incident is declared",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        },
+        {
+          "id": "incident-mitigation",
+          "code": "INCIDENT_MITIGATION",
+          "name": "Incident Mitigation",
+          "description": "Incidents are contained",
+          "requirements": [
+            {
+              "id": "rs-mi-01-822",
+              "code": "RS.MI-01",
+              "name": "Incidents are contained",
+              "description": "Incidents are contained\n\nCriteria: Ex1: Cybersecurity technologies (e.g., antivirus software) and cybersecurity features of other technologies (e.g., operating systems, network infrastructure devices) automatically perform containment actions | Ex2: Allow incident responders to manually select and perform containment actions | Ex3: Allow a third party (e.g., internet service provider, managed security service provider) to perform containment actions on behalf of the organization | Ex4: Automatically transfer compromised endpoints to a remediation virtual local area network (VLAN)",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "rs-mi-01-822-822",
+              "code": "RS.MI-01.822",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "Incidents are contained",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        },
+        {
+          "id": "incident-response-reporting-and-communication",
+          "code": "INCIDENT_RESPONSE_REPORTING_AND_COMMUNICATION",
+          "name": "Incident Response Reporting and Communication",
+          "description": "Internal and external stakeholders are notified of incidents",
+          "requirements": [
+            {
+              "id": "rs-co-02-820",
+              "code": "RS.CO-02",
+              "name": "Internal and external stakeholders are notified of incidents",
+              "description": "Internal and external stakeholders are notified of incidents\n\nCriteria: Ex1: Follow the organization’s breach notification procedures after discovering a data breach incident, including notifying affected customers | Ex2: Notify business partners and customers of incidents in accordance with contractual requirements | Ex3: Notify law enforcement agencies and regulatory bodies of incidents based on criteria in the incident response plan and management approval",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            },
+            {
+              "id": "rs-co-02-820-820",
+              "code": "RS.CO-02.820",
+              "name": "Tier Not Applicable - Not applicable No - The outcome(s) have not been meaningfully implemented. Tier 1: Partial - Application of the organizational cybersecurity risk strategy is managed in an ad hoc manner. Prioritization is ad hoc and not formally based on objectives or threat environment. Tier 2: Risk Informed - Risk management practices are approved by management but may not be established as organization-wide policy. The prioritization of cybersecurity activities and protection needs is directly informed by organizational risk objectives, the threat environment, or business/mission requirements. Tier 3: Repeatable - The organization’s risk management practices are formally approved and expressed as policy. Risk-informed policies, processes, and procedures are defined, implemented as intended, and reviewed. Organizational cybersecurity practices are regularly updated based on the application of risk management processes to changes in business/mission requirements, threats, and technological landscape. Tier 4: Adaptive - There is an organization-wide approach to managing cybersecurity risks that uses risk-informed policies, processes, and procedures to address potential cybersecurity events. Not applicable No Tier 1: Partial Tier 2: Risk informed Tier 3: Repeatable Tier 4: Adaptive",
+              "description": "Internal and external stakeholders are notified of incidents",
+              "level": "1",
+              "verification": "Review requirement evidence and assessment responses."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "source": {
+    "type": "sammy-browse-snapshot",
+    "url": "https://sammy.codific.com/browse/nist-csf-20",
+    "slug": "nist-csf-20",
+    "snapshotDate": "2026-02-26"
+  }
+}

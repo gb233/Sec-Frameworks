@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中安框架 - 安全框架浏览器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', 'Noto Sans SC', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+        .score-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+        .score-dot-0 { background: #94a3b8; }
+        .score-dot-1 { background: #ef4444; }
+        .score-dot-2 { background: #f59e0b; }
+        .score-dot-3 { background: #22c55e; }
+
+        .framework-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+        .framework-modal.active { display: flex; }
+
+        .level-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .level-l1 { background: #dcfce7; color: #166534; }
+        .level-l2 { background: #fef3c7; color: #92400e; }
+        .level-l3 { background: #fee2e2; color: #991b1b; }
+
+        .req-card {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 16px 20px;
+        }
+        .req-card:hover {
+            background: #f8fafc;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 h-screen overflow-hidden">
+
+    <!-- Framework Selection Modal -->
+    <div id="frameworkModal" class="framework-modal">
+        <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full mx-4 max-h-[80vh] overflow-hidden">
+            <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+                <h2 class="text-lg font-semibold text-slate-900">选择框架</h2>
+                <button onclick="closeFrameworkModal()" class="p-1 hover:bg-slate-100 rounded">
+                    <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-4 overflow-y-auto max-h-[60vh]">
+                <div class="space-y-3">
+                    <button class="w-full flex items-start gap-4 p-4 rounded-xl bg-blue-50 border-2 border-blue-500 text-left">
+                        <div class="w-14 h-14 bg-blue-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <span class="text-white font-bold text-lg">ASVS</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2">
+                                <span class="font-semibold text-slate-900">OWASP ASVS 4.0.3</span>
+                                <span class="px-2 py-0.5 text-xs bg-blue-100 text-blue-700 rounded-full">当前</span>
+                            </div>
+                            <p class="text-sm text-slate-600 mt-1">OWASP Application Security Verification Standard - 应用安全验证标准，提供286个安全要求，覆盖14个安全领域。</p>
+                            <div class="flex items-center gap-4 mt-2 text-xs text-slate-500">
+                                <span>286 要求</span>
+                                <span>•</span>
+                                <span>3 成熟度级别</span>
+                                <span>•</span>
+                                <span>Web应用安全</span>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button class="w-full flex items-start gap-4 p-4 rounded-xl border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 text-left transition-colors">
+                        <div class="w-14 h-14 bg-emerald-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <span class="text-white font-bold text-lg">SSDF</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold text-slate-900">NIST SSDF 1.1</div>
+                            <p class="text-sm text-slate-600 mt-1">Secure Software Development Framework - 安全软件开发框架，指导安全软件开发生命周期。</p>
+                            <div class="flex items-center gap-4 mt-2 text-xs text-slate-500">
+                                <span>4 实践组</span>
+                                <span>•</span>
+                                <span>安全开发生命周期</span>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button class="w-full flex items-start gap-4 p-4 rounded-xl border border-slate-200 hover:border-purple-300 hover:bg-purple-50 text-left transition-colors">
+                        <div class="w-14 h-14 bg-purple-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <span class="text-white font-bold text-sm">ISO</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold text-slate-900">ISO 27001:2022</div>
+                            <p class="text-sm text-slate-600 mt-1">信息安全管理体系标准 - 国际认可的信息安全管理框架，包含114项控制措施。</p>
+                            <div class="flex items-center gap-4 mt-2 text-xs text-slate-500">
+                                <span>114 控制措施</span>
+                                <span>•</span>
+                                <span>信息安全管理</span>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button class="w-full flex items-start gap-4 p-4 rounded-xl border border-slate-200 hover:border-orange-300 hover:bg-orange-50 text-left transition-colors">
+                        <div class="w-14 h-14 bg-orange-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <span class="text-white font-bold text-sm">CIS</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold text-slate-900">CIS Controls v8</div>
+                            <p class="text-sm text-slate-600 mt-1">CIS Controls - 18项优先安全控制措施，帮助组织快速改善网络安全态势。</p>
+                            <div class="flex items-center gap-4 mt-2 text-xs text-slate-500">
+                                <span>18 控制措施</span>
+                                <span>•</span>
+                                <span>实施组(IG1/IG2/IG3)</span>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Bar -->
+    <header class="h-12 border-b border-slate-200 flex items-center px-4 bg-white">
+        <div class="flex items-center gap-2 mr-6">
+            <div class="w-7 h-7 bg-blue-600 rounded flex items-center justify-center">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+            </div>
+            <span class="font-semibold text-slate-800">中安框架</span>
+        </div>
+
+        <div class="ml-auto flex items-center gap-3">
+            <div class="flex items-center gap-2 text-sm">
+                <span class="text-slate-500">评估进度</span>
+                <div class="w-24 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="w-1/4 h-full bg-blue-500 rounded-full"></div>
+                </div>
+                <span class="font-medium">25%</span>
+            </div>
+            <button class="px-3 py-1.5 text-sm bg-blue-600 text-white rounded hover:bg-blue-700">查看报告</button>
+        </div>
+    </header>
+
+    <div class="flex h-[calc(100vh-48px)]">
+        <!-- Left Sidebar -->
+        <aside class="w-72 border-r border-slate-200 bg-white flex flex-col">
+            <!-- Framework Info - Clickable -->
+            <div class="p-4 border-b border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors" onclick="openFrameworkModal()">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-xs">ASVS</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="font-semibold text-slate-900 text-sm">OWASP ASVS</div>
+                        <div class="text-xs text-slate-500">v4.0.3</div>
+                    </div>
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </div>
+                <div class="text-xs text-slate-500 space-y-1">
+                    <div class="flex justify-between">
+                        <span>安全要求</span>
+                        <span class="font-medium text-slate-700">286</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>已评估</span>
+                        <span class="font-medium text-blue-600">72</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>完成度</span>
+                        <span class="font-medium text-green-600">25%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tree Navigation -->
+            <div class="flex-1 overflow-y-auto py-2">
+                <div class="mb-1">
+                    <button class="w-full flex items-center gap-2 px-3 py-2 text-sm font-medium text-blue-700 bg-blue-50">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                        <span class="flex-1 text-left">V1 架构、设计与威胁建模</span>
+                        <span class="text-xs text-blue-600">12/64</span>
+                    </button>
+
+                    <div class="ml-4 border-l-2 border-slate-100">
+                        <div class="mb-0.5">
+                            <button class="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-50">
+                                <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                </svg>
+                                <span class="flex-1 text-left">V1.1 安全架构</span>
+                                <span class="text-xs text-slate-400">8/12</span>
+                            </button>
+                        </div>
+
+                        <div class="mb-0.5">
+                            <button class="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-blue-700 bg-blue-50 font-medium">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                                <span class="flex-1 text-left">V1.2 认证架构</span>
+                                <span class="text-xs text-blue-600">评估中</span>
+                            </button>
+
+                            <div class="ml-4 py-1">
+                                <div class="px-3 py-1 text-xs text-slate-500 flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                    V1.2.1 认证流程架构
+                                </div>
+                                <div class="px-3 py-1 text-xs text-slate-500 flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-gray-300"></span>
+                                    V1.2.2 密码策略架构
+                                </div>
+                                <div class="px-3 py-1 text-xs text-slate-500 flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                    V1.2.3 自适应认证
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-0.5">
+                            <button class="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-50">
+                                <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                </svg>
+                                <span class="flex-1 text-left">V1.3 会话管理</span>
+                                <span class="text-xs text-slate-400">0/8</span>
+                            </button>
+                        </div>
+
+                        <div class="mb-0.5">
+                            <button class="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-50">
+                                <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                </svg>
+                                <span class="flex-1 text-left">V1.4 访问控制</span>
+                                <span class="text-xs text-slate-400">4/10</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-1">
+                    <button class="w-full flex items-center gap-2 px-3 py-2 text-sm text-slate-600 hover:bg-slate-50">
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                        <span class="flex-1 text-left">V2 认证</span>
+                        <span class="text-xs text-slate-400">0/42</span>
+                    </button>
+                </div>
+
+                <div class="mb-1">
+                    <button class="w-full flex items-center gap-2 px-3 py-2 text-sm text-slate-600 hover:bg-slate-50">
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                        <span class="flex-1 text-left">V3 会话管理</span>
+                        <span class="text-xs text-slate-400">0/28</span>
+                    </button>
+                </div>
+
+                <div class="mb-1">
+                    <button class="w-full flex items-center gap-2 px-3 py-2 text-sm text-slate-600 hover:bg-slate-50">
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                        <span class="flex-1 text-left">V4 访问控制</span>
+                        <span class="text-xs text-slate-400">12/24</span>
+                    </button>
+                </div>
+
+                <div class="mb-1">
+                    <button class="w-full flex items-center gap-2 px-3 py-2 text-sm text-slate-600 hover:bg-slate-50">
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                        <span class="flex-1 text-left">V5 验证、清理和编码</span>
+                        <span class="text-xs text-slate-400">8/16</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content - Expanded Cards View -->
+        <main class="flex-1 flex flex-col min-w-0 bg-white">
+            <!-- Framework Info Panel -->
+            <div class="bg-slate-50 border-b border-slate-200 px-4 py-3">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <span class="text-white font-bold text-sm">ASVS</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h1 class="text-lg font-semibold text-slate-900">OWASP Application Security Verification Standard 4.0.3</h1>
+                        <p class="text-sm text-slate-600 mt-1">OWASP ASVS是一个全面的应用安全验证标准，为测试Web应用和Web服务的技术安全控制提供了基础。它定义了三个安全验证级别，帮助组织根据应用的风险级别选择适当的验证深度。</p>
+                        <div class="flex items-center gap-4 mt-2 text-xs text-slate-500">
+                            <span>版本: 4.0.3</span>
+                            <span>•</span>
+                            <span>286 个安全要求</span>
+                            <span>•</span>
+                            <span>14 个类别</span>
+                            <span>•</span>
+                            <span>3 个成熟度级别 (L1/L2/L3)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="h-10 border-b border-slate-200 flex items-center px-4 gap-4">
+                <div class="flex items-center gap-2 text-sm">
+                    <span class="text-slate-500">筛选:</span>
+                    <button class="px-2 py-0.5 text-xs font-medium bg-slate-800 text-white rounded">全部</button>
+                    <button class="px-2 py-0.5 text-xs text-slate-600 hover:bg-slate-100 rounded">L1</button>
+                    <button class="px-2 py-0.5 text-xs text-slate-600 hover:bg-slate-100 rounded">L2</button>
+                    <button class="px-2 py-0.5 text-xs text-slate-600 hover:bg-slate-100 rounded">L3</button>
+                </div>
+
+                <div class="flex items-center gap-2 text-sm ml-auto">
+                    <span class="text-slate-500">排序:</span>
+                    <select class="text-xs border-slate-300 rounded py-0.5">
+                        <option>编号</option>
+                        <option>优先级</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Requirements List - All Expanded -->
+            <div class="flex-1 overflow-y-auto">
+
+                <!-- Requirement 1 - Expanded -->
+                <div class="req-card">
+                    <div class="flex items-start gap-4">
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="level-badge level-l1">L1</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="font-mono text-slate-500 text-xs">V1.1.1</span>
+                                        <span class="font-semibold text-slate-900">输入规范化验证</span>
+                                    </div>
+                                    <p class="text-sm text-slate-600 leading-relaxed">
+                                        验证输入仅被解码或反转义一次为规范形式，仅在预期该形式的编码数据时才进行解码，并且在进一步处理输入之前完成此操作，例如在输入验证或清理之后不执行此操作。这可以防止双重编码攻击和规范化错误导致的安全绕过。
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="flex items-center gap-2">
+                                        <span class="score-dot score-dot-1"></span>
+                                        <span class="text-xs font-medium text-red-600">部分</span>
+                                    </div>
+                                    <div class="text-xs text-slate-400">
+                                        CWE-20 | SI-10
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Maturity Levels -->
+                            <div class="mt-3 flex items-center gap-2">
+                                <span class="text-xs text-slate-500">成熟度:</span>
+                                <span class="px-2 py-0.5 text-xs bg-green-100 text-green-700 rounded font-medium">L1 - 基础要求</span>
+                                <span class="px-2 py-0.5 text-xs bg-slate-100 text-slate-500 rounded">L2</span>
+                                <span class="px-2 py-0.5 text-xs bg-slate-100 text-slate-500 rounded">L3</span>
+                            </div>
+
+                            <!-- Assessment -->
+                            <div class="mt-3 pt-3 border-t border-slate-100">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="text-xs text-slate-500">评估:</span>
+                                    <button class="w-7 h-7 rounded border border-slate-200 text-xs font-medium hover:border-slate-300">0</button>
+                                    <button class="w-7 h-7 rounded border-2 border-red-500 bg-red-50 text-red-600 text-xs font-medium">1</button>
+                                    <button class="w-7 h-7 rounded border border-slate-200 text-xs font-medium hover:border-slate-300">2</button>
+                                    <button class="w-7 h-7 rounded border border-slate-200 text-xs font-medium hover:border-slate-300">3</button>
+                                    <span class="text-xs text-red-600">部分实施</span>
+                                </div>
+                                <textarea class="w-full max-w-lg px-3 py-2 text-sm border border-slate-300 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-blue-500" rows="2" placeholder="添加评估备注...">已实现基本的URL解码，但HTML实体解码在部分场景仍存在双重解码问题</textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Requirement 2 - Expanded -->
+                <div class="req-card">
+                    <div class="flex items-start gap-4">
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="level-badge level-l1">L1</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="font-mono text-slate-500 text-xs">V1.1.2</span>
+                                        <span class="font-semibold text-slate-900">输出编码验证</span>
+                                    </div>
+                                    <p class="text-sm text-slate-600 leading-relaxed">
+                                        验证应用程序在被目标解释器使用之前或解释器本身执行输出编码和转义。这包括HTML、JavaScript、CSS、SQL等上下文中的适当编码，以防止注入攻击。
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button class="px-3 py-1 text-xs text-blue-600 hover:bg-blue-50 rounded border border-blue-200">评估</button>
+                                    <div class="text-xs text-slate-400">
+                                        CWE-116 | SI-10
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 flex items-center gap-2">
+                                <span class="text-xs text-slate-500">成熟度:</span>
+                                <span class="px-2 py-0.5 text-xs bg-green-100 text-green-700 rounded font-medium">L1 - 基础要求</span>
+                                <span class="px-2 py-0.5 text-xs bg-slate-100 text-slate-500 rounded">L2</span>
+                                <span class="px-2 py-0.5 text-xs bg-slate-100 text-slate-500 rounded">L3</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Requirement 3 - Expanded -->
+                <div class="req-card">
+                    <div class="flex items-start gap-4">
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="level-badge level-l3">L3</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="font-mono text-slate-500 text-xs">V1.1.3</span>
+                                        <span class="font-semibold text-slate-900">安全编码实践</span>
+                                    </div>
+                                    <p class="text-sm text-slate-600 leading-relaxed">
+                                        验证应用程序使用参数化查询或ORM，防止SQL注入攻击。验证应用程序对所有不可信输入进行适当的验证和清理，以防止命令注入、路径遍历和其他注入攻击。
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="flex items-center gap-2">
+                                        <span class="score-dot score-dot-3"></span>
+                                        <span class="text-xs font-medium text-green-600">完全</span>
+                                    </div>
+                                    <div class="text-xs text-slate-400">
+                                        CWE-89 | SI-10
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 flex items-center gap-2">
+                                <span class="text-xs text-slate-500">成熟度:</span>
+                                <span class="px-2 py-0.5 text-xs bg-slate-100 text-slate-500 rounded">L1</span>
+                                <span class="px-2 py-0.5 text-xs bg-slate-100 text-slate-500 rounded">L2</span>
+                                <span class="px-2 py-0.5 text-xs bg-red-100 text-red-700 rounded font-medium">L3 - 高级要求</span>
+                            </div>
+
+                            <div class="mt-3 pt-3 border-t border-slate-100">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="text-xs text-slate-500">评估:</span>
+                                    <button class="w-7 h-7 rounded border border-slate-200 text-xs font-medium hover:border-slate-300">0</button>
+                                    <button class="w-7 h-7 rounded border border-slate-200 text-xs font-medium hover:border-slate-300">1</button>
+                                    <button class="w-7 h-7 rounded border border-slate-200 text-xs font-medium hover:border-slate-300">2</button>
+                                    <button class="w-7 h-7 rounded border-2 border-green-500 bg-green-50 text-green-600 text-xs font-medium">3</button>
+                                    <span class="text-xs text-green-600">完全实施</span>
+                                </div>
+                                <textarea class="w-full max-w-lg px-3 py-2 text-sm border border-slate-300 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-blue-500" rows="2" placeholder="添加评估备注...">已全面实施参数化查询和ORM，所有输入都经过验证</textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Requirement 4 - Expanded -->
+                <div class="req-card">
+                    <div class="flex items-start gap-4">
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="level-badge level-l2">L2</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="font-mono text-slate-500 text-xs">V1.1.4</span>
+                                        <span class="font-semibold text-slate-900">输入验证架构</span>
+                                    </div>
+                                    <p class="text-sm text-slate-600 leading-relaxed">
+                                        验证应用程序在所有信任边界上执行输入验证，包括客户端和服务器端。验证应用程序使用白名单验证方法，拒绝不符合预期格式的输入，而不是尝试清理恶意输入。
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button class="px-3 py-1 text-xs text-blue-600 hover:bg-blue-50 rounded border border-blue-200">评估</button>
+                                    <div class="text-xs text-slate-400">
+                                        CWE-20 | SC-7
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 flex items-center gap-2">
+                                <span class="text-xs text-slate-500">成熟度:</span>
+                                <span class="px-2 py-0.5 text-xs bg-slate-100 text-slate-500 rounded">L1</span>
+                                <span class="px-2 py-0.5 text-xs bg-yellow-100 text-yellow-700 rounded font-medium">L2 - 标准要求</span>
+                                <span class="px-2 py-0.5 text-xs bg-slate-100 text-slate-500 rounded">L3</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Requirement 5 - Expanded -->
+                <div class="req-card">
+                    <div class="flex items-start gap-4">
+                        <div class="flex flex-col items-center gap-1">
+                            <span class="level-badge level-l1">L1</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="font-mono text-slate-500 text-xs">V1.1.5</span>
+                                        <span class="font-semibold text-slate-900">输出编码架构</span>
+                                    </div>
+                                    <p class="text-sm text-slate-600 leading-relaxed">
+                                        验证应用程序对输出到浏览器的内容进行适当的编码，防止XSS攻击。验证应用程序使用安全的API和框架提供的自动编码功能，而不是手动编码。
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="flex items-center gap-2">
+                                        <span class="score-dot score-dot-2"></span>
+                                        <span class="text-xs font-medium text-amber-600">基本</span>
+                                    </div>
+                                    <div class="text-xs text-slate-400">
+                                        CWE-79 | SI-10
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 flex items-center gap-2">
+                                <span class="text-xs text-slate-500">成熟度:</span>
+                                <span class="px-2 py-0.5 text-xs bg-green-100 text-green-700 rounded font-medium">L1 - 基础要求</span>
+                                <span class="px-2 py-0.5 text-xs bg-slate-100 text-slate-500 rounded">L2</span>
+                                <span class="px-2 py-0.5 text-xs bg-slate-100 text-slate-500 rounded">L3</span>
+                            </div>
+
+                            <div class="mt-3 pt-3 border-t border-slate-100">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="text-xs text-slate-500">评估:</span>
+                                    <button class="w-7 h-7 rounded border border-slate-200 text-xs font-medium hover:border-slate-300">0</button>
+                                    <button class="w-7 h-7 rounded border border-slate-200 text-xs font-medium hover:border-slate-300">1</button>
+                                    <button class="w-7 h-7 rounded border-2 border-amber-500 bg-amber-50 text-amber-600 text-xs font-medium">2</button>
+                                    <button class="w-7 h-7 rounded border border-slate-200 text-xs font-medium hover:border-slate-300">3</button>
+                                    <span class="text-xs text-amber-600">基本实施</span>
+                                </div>
+                                <textarea class="w-full max-w-lg px-3 py-2 text-sm border border-slate-300 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-blue-500" rows="2" placeholder="添加评估备注...">使用了模板引擎的自动编码，但部分遗留页面仍需手动检查</textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="fixed bottom-0 left-0 right-0 h-8 bg-slate-50 border-t border-slate-200 flex items-center justify-center text-xs text-slate-400">
+        <span>Powered by 中安框架 • 构建简单安全的数字未来</span>
+    </footer>
+
+    <script>
+        function openFrameworkModal() {
+            document.getElementById('frameworkModal').classList.add('active');
+        }
+
+        function closeFrameworkModal() {
+            document.getElementById('frameworkModal').classList.remove('active');
+        }
+
+        document.getElementById('frameworkModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeFrameworkModal();
+            }
+        });
+    </script>
+
+</body>
+</html>
