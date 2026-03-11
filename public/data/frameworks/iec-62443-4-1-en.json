@@ -1,11 +1,11 @@
 {
   "id": "iec-62443-4-1",
   "name": "IEC 62443-4-1",
-  "fullName": "Secure Product Development Lifecycle for IACS",
-  "version": "2018",
+  "fullName": "IEC 62443-4-1: Secure Product Development Lifecycle Requirements",
+  "version": "1.0",
   "type": "standard",
-  "domain": "ot-security",
-  "description": "Secure product development lifecycle requirements for industrial automation and control systems, ensuring security of IACS products.",
+  "domain": "cybersecurity",
+  "description": "IEC 62443-4-1 is part of the industrial automation and control systems (IACS) security standards series and specifies the requirements for the security product development lifecycle. It provides a comprehensive set of requirements for the secure development of industrial control system products, covering the entire lifecycle from concept to decommissioning.",
   "website": "https://webstore.iec.ch/publication/66912",
   "organization": "IEC",
   "releaseDate": "2018-01-01",
@@ -15,165 +15,170 @@
     "totalRequirements": 52,
     "maturity1": 18,
     "maturity2": 18,
-    "maturity3": 16
+    "maturity3": 16,
+    "totalCategories": 4,
+    "totalSubcategories": 11,
+    "level1": 11,
+    "level2": 29,
+    "level3": 12
   },
   "categories": [
     {
       "id": "sdlc-management",
       "code": "SM",
-      "name": "SDLC管理",
-      "description": "管理安全产品开发生命周期",
-      "requirements": 18,
+      "name": "SDLC Management",
+      "description": "Managing the Security Product Development Lifecycle",
+      "requirements": 16,
       "subcategories": [
         {
           "id": "sm-policy",
           "code": "SM.1",
-          "name": "安全开发政策",
-          "description": "建立安全开发的政策和流程",
+          "name": "Security Development Policy",
+          "description": "Establish policies and processes for secure development",
           "requirements": [
             {
               "id": "sm-1-1",
               "code": "SM-1.1",
-              "name": "安全开发政策",
-              "description": "制定并维护安全产品开发的正式政策。",
+              "name": "Security Development Policy",
+              "description": "Establish and maintain formal policies for secure product development.",
               "level": "1",
-              "verification": "审查安全开发政策文档"
+              "verification": "Review secure development policy documents"
             },
             {
               "id": "sm-1-2",
               "code": "SM-1.2",
-              "name": "安全流程定义",
-              "description": "定义安全产品开发的流程和程序。",
+              "name": "Safety process definition",
+              "description": "Define the processes and procedures for developing safe products.",
               "level": "1",
-              "verification": "审查流程文档"
+              "verification": "Review Process Document"
             },
             {
               "id": "sm-1-3",
               "code": "SM-1.3",
-              "name": "角色责任",
-              "description": "明确安全开发各角色的责任。",
+              "name": "Role Responsibilities",
+              "description": "Clarify the responsibilities of each role in secure development.",
               "level": "1",
-              "verification": "审查角色责任矩阵"
+              "verification": "Review the RACI matrix"
             },
             {
               "id": "sm-1-4",
               "code": "SM-1.4",
-              "name": "资源分配",
-              "description": "为安全开发分配必要资源。",
+              "name": "Resource allocation",
+              "description": "Allocate necessary resources for safe development.",
               "level": "2",
-              "verification": "审查资源分配"
+              "verification": "Review resource allocation"
             },
             {
               "id": "sm-1-5",
               "code": "SM-1.5",
-              "name": "持续改进",
-              "description": "建立安全开发流程的持续改进机制。",
+              "name": "Continuous Improvement",
+              "description": "Establish a continuous improvement mechanism for the secure development process.",
               "level": "2",
-              "verification": "审查改进记录"
+              "verification": "Review and Improvement Records"
             },
             {
               "id": "sm-1-6",
               "code": "SM-1.6",
-              "name": "合规监控",
-              "description": "监控安全开发流程的合规性。",
+              "name": "Compliance Monitoring",
+              "description": "Monitor the compliance of the security development process.",
               "level": "3",
-              "verification": "审查合规监控报告"
+              "verification": "Review Compliance Monitoring Report"
             }
           ]
         },
         {
           "id": "sm-training",
           "code": "SM.2",
-          "name": "人员能力",
-          "description": "确保人员具备安全开发能力",
+          "name": "Personnel capability",
+          "description": "Ensure personnel have the ability to develop safely",
           "requirements": [
             {
               "id": "sm-2-1",
               "code": "SM-2.1",
-              "name": "安全培训",
-              "description": "为开发人员提供安全培训。",
+              "name": "Safety Training",
+              "description": "Provide security training for developers.",
               "level": "1",
-              "verification": "审查培训记录"
+              "verification": "Review Training Records"
             },
             {
               "id": "sm-2-2",
               "code": "SM-2.2",
-              "name": "能力评估",
-              "description": "评估人员安全开发能力。",
+              "name": "Capability Assessment",
+              "description": "Assess personnel's capability for safe development.",
               "level": "2",
-              "verification": "审查能力评估"
+              "verification": "Assessment of Review Capability"
             },
             {
               "id": "sm-2-3",
               "code": "SM-2.3",
-              "name": "专业认证",
-              "description": "鼓励获得安全相关专业认证。",
+              "name": "Professional Certification",
+              "description": "Encourage obtaining safety-related professional certifications.",
               "level": "2",
-              "verification": "审查认证记录"
+              "verification": "Review and certify records"
             },
             {
               "id": "sm-2-4",
               "code": "SM-2.4",
-              "name": "持续学习",
-              "description": "建立持续安全学习机制。",
+              "name": "Continuous learning",
+              "description": "Establish a continuous safety learning mechanism.",
               "level": "3",
-              "verification": "审查学习记录"
+              "verification": "Review study records"
             },
             {
               "id": "sm-2-5",
               "code": "SM-2.5",
-              "name": "知识管理",
-              "description": "管理安全开发知识库。",
+              "name": "Knowledge Management",
+              "description": "Manage the secure development knowledge base.",
               "level": "3",
-              "verification": "审查知识库"
+              "verification": "Review knowledge base"
             }
           ]
         },
         {
           "id": "sm-planning",
           "code": "SM.3",
-          "name": "开发规划",
-          "description": "规划安全开发活动",
+          "name": "Development Planning",
+          "description": "Plan safe development activities",
           "requirements": [
             {
               "id": "sm-3-1",
               "code": "SM-3.1",
-              "name": "安全需求规划",
-              "description": "在产品规划中纳入安全需求。",
+              "name": "Security Requirements Planning",
+              "description": "Incorporate safety requirements into product planning.",
               "level": "1",
-              "verification": "审查产品规划文档"
+              "verification": "Review product planning documents"
             },
             {
               "id": "sm-3-2",
               "code": "SM-3.2",
-              "name": "安全里程碑",
-              "description": "在开发计划中设置安全里程碑。",
+              "name": "Safety milestone",
+              "description": "Set security milestones in the development plan.",
               "level": "2",
-              "verification": "审查开发计划"
+              "verification": "Review the development plan"
             },
             {
               "id": "sm-3-3",
               "code": "SM-3.3",
-              "name": "风险评估",
-              "description": "评估产品开发的安全风险。",
+              "name": "Risk Assessment",
+              "description": "Assess the safety risks of product development.",
               "level": "2",
-              "verification": "审查风险评估"
+              "verification": "Review risk assessment"
             },
             {
               "id": "sm-3-4",
               "code": "SM-3.4",
-              "name": "安全预算",
-              "description": "为安全活动分配预算。",
+              "name": "Security Budget",
+              "description": "Allocate a budget for safety activities.",
               "level": "2",
-              "verification": "审查预算分配"
+              "verification": "Review budget allocation"
             },
             {
               "id": "sm-3-5",
               "code": "SM-3.5",
-              "name": "供应商安全",
-              "description": "评估和管理供应商安全。",
+              "name": "Supplier Safety",
+              "description": "Assess and manage supplier security.",
               "level": "3",
-              "verification": "审查供应商评估"
+              "verification": "Review Supplier Evaluation"
             }
           ]
         }
@@ -182,143 +187,143 @@
     {
       "id": "security-requirements",
       "code": "SR",
-      "name": "安全需求",
-      "description": "定义和管理产品安全需求",
+      "name": "Safety requirements",
+      "description": "Define and manage product safety requirements",
       "requirements": 14,
       "subcategories": [
         {
           "id": "sr-identification",
           "code": "SR.1",
-          "name": "需求识别",
-          "description": "识别产品安全需求",
+          "name": "Needs Identification",
+          "description": "Identify product safety requirements",
           "requirements": [
             {
               "id": "sr-1-1",
               "code": "SR-1.1",
-              "name": "威胁分析",
-              "description": "进行产品威胁分析。",
+              "name": "Threat Analysis",
+              "description": "Conduct a product threat analysis.",
               "level": "1",
-              "verification": "审查威胁分析文档"
+              "verification": "Review threat analysis document"
             },
             {
               "id": "sr-1-2",
               "code": "SR-1.2",
-              "name": "用例定义",
-              "description": "定义产品安全用例。",
+              "name": "Use Case Definition",
+              "description": "Define product safety use cases.",
               "level": "1",
-              "verification": "审查用例文档"
+              "verification": "Review Use Case Document"
             },
             {
               "id": "sr-1-3",
               "code": "SR-1.3",
-              "name": "安全目标",
-              "description": "定义产品安全目标。",
+              "name": "Security Objectives",
+              "description": "Define product safety objectives.",
               "level": "1",
-              "verification": "审查安全目标"
+              "verification": "Review security objectives"
             },
             {
               "id": "sr-1-4",
               "code": "SR-1.4",
-              "name": "合规要求",
-              "description": "识别适用的安全合规要求。",
+              "name": "Compliance requirements",
+              "description": "Identify applicable safety and compliance requirements.",
               "level": "2",
-              "verification": "审查合规要求清单"
+              "verification": "Checklist of Compliance Review Requirements"
             },
             {
               "id": "sr-1-5",
               "code": "SR-1.5",
-              "name": "安全基线",
-              "description": "建立产品安全基线。",
+              "name": "Security baseline",
+              "description": "Establish a product safety baseline.",
               "level": "2",
-              "verification": "审查安全基线"
+              "verification": "Review security baseline"
             }
           ]
         },
         {
           "id": "sr-specification",
           "code": "SR.2",
-          "name": "需求规范",
-          "description": "规范产品安全需求",
+          "name": "Requirements Specification",
+          "description": "Standardize product safety requirements",
           "requirements": [
             {
               "id": "sr-2-1",
               "code": "SR-2.1",
-              "name": "需求文档",
-              "description": "文档化产品安全需求。",
+              "name": "Requirements Document",
+              "description": "Document product safety requirements.",
               "level": "1",
-              "verification": "审查需求文档"
+              "verification": "Review requirements document"
             },
             {
               "id": "sr-2-2",
               "code": "SR-2.2",
-              "name": "需求追溯",
-              "description": "建立安全需求追溯矩阵。",
+              "name": "Requirement Traceability",
+              "description": "Establish a safety requirements traceability matrix.",
               "level": "2",
-              "verification": "审查追溯矩阵"
+              "verification": "Review Traceability Matrix"
             },
             {
               "id": "sr-2-3",
               "code": "SR-2.3",
-              "name": "需求验证",
-              "description": "验证安全需求的完整性和一致性。",
+              "name": "Requirement Verification",
+              "description": "Verify the completeness and consistency of security requirements.",
               "level": "2",
-              "verification": "审查验证记录"
+              "verification": "Review and verification records"
             },
             {
               "id": "sr-2-4",
               "code": "SR-2.4",
-              "name": "需求变更",
-              "description": "管理安全需求变更。",
+              "name": "Requirement change",
+              "description": "Manage security requirement changes.",
               "level": "2",
-              "verification": "审查变更管理"
+              "verification": "Review Change Management"
             },
             {
               "id": "sr-2-5",
               "code": "SR-2.5",
-              "name": "需求优先级",
-              "description": "确定安全需求优先级。",
+              "name": "Requirement Priority",
+              "description": "Determine the priority of security requirements.",
               "level": "3",
-              "verification": "审查优先级分析"
+              "verification": "Review Priority Analysis"
             }
           ]
         },
         {
           "id": "sr-validation",
           "code": "SR.3",
-          "name": "需求验证",
-          "description": "验证安全需求实现",
+          "name": "Requirement Verification",
+          "description": "Verify the implementation of security requirements",
           "requirements": [
             {
               "id": "sr-3-1",
               "code": "SR-3.1",
-              "name": "设计评审",
-              "description": "评审安全设计满足需求。",
+              "name": "Design Review",
+              "description": "Review the safety design to ensure it meets the requirements.",
               "level": "2",
-              "verification": "审查设计评审"
+              "verification": "Review design review"
             },
             {
               "id": "sr-3-2",
               "code": "SR-3.2",
-              "name": "测试覆盖",
-              "description": "确保安全需求测试覆盖。",
+              "name": "Test coverage",
+              "description": "Ensure coverage of safety requirements testing.",
               "level": "2",
-              "verification": "审查测试覆盖"
+              "verification": "Review Test Coverage"
             },
             {
               "id": "sr-3-3",
               "code": "SR-3.3",
-              "name": "验收标准",
-              "description": "定义安全验收标准。",
+              "name": "Acceptance Criteria",
+              "description": "Define safety acceptance standards.",
               "level": "2",
-              "verification": "审查验收标准"
+              "verification": "Review and Acceptance Standards"
             },
             {
               "id": "sr-3-4",
               "code": "SR-3.4",
-              "name": "需求闭环",
-              "description": "确保安全需求闭环验证。",
+              "name": "Demand loop",
+              "description": "Ensure the closed-loop verification of safety requirements.",
               "level": "3",
-              "verification": "审查闭环验证"
+              "verification": "Review closed-loop verification"
             }
           ]
         }
@@ -327,127 +332,127 @@
     {
       "id": "secure-design",
       "code": "SD",
-      "name": "安全设计",
-      "description": "实施安全产品设计",
+      "name": "Safety Design",
+      "description": "Implement safe product design",
       "requirements": 12,
       "subcategories": [
         {
           "id": "sd-architecture",
           "code": "SD.1",
-          "name": "安全架构",
-          "description": "设计产品安全架构",
+          "name": "Security Architecture",
+          "description": "Design product safety architecture",
           "requirements": [
             {
               "id": "sd-1-1",
               "code": "SD-1.1",
-              "name": "架构设计",
-              "description": "设计安全产品架构。",
+              "name": "Architectural Design",
+              "description": "Design a secure product architecture.",
               "level": "1",
-              "verification": "审查架构设计"
+              "verification": "Review the architecture design"
             },
             {
               "id": "sd-1-2",
               "code": "SD-1.2",
-              "name": "安全分区",
-              "description": "实施安全分区设计。",
+              "name": "Safety Zone",
+              "description": "Implement a secure partition design.",
               "level": "2",
-              "verification": "审查分区设计"
+              "verification": "Review zoning design"
             },
             {
               "id": "sd-1-3",
               "code": "SD-1.3",
-              "name": "信任边界",
-              "description": "定义产品信任边界。",
+              "name": "Trust boundary",
+              "description": "Define the product trust boundary.",
               "level": "2",
-              "verification": "审查信任边界"
+              "verification": "Review trust boundaries"
             },
             {
               "id": "sd-1-4",
               "code": "SD-1.4",
-              "name": "纵深防御",
-              "description": "实施纵深防御设计。",
+              "name": "Defense in Depth",
+              "description": "Implement defense-in-depth design.",
               "level": "3",
-              "verification": "审查纵深防御"
+              "verification": "Review defense in depth"
             }
           ]
         },
         {
           "id": "sd-patterns",
           "code": "SD.2",
-          "name": "安全设计模式",
-          "description": "应用安全设计模式",
+          "name": "Security Design Patterns",
+          "description": "Application Security Design Patterns",
           "requirements": [
             {
               "id": "sd-2-1",
               "code": "SD-2.1",
-              "name": "设计模式库",
-              "description": "建立安全设计模式库。",
+              "name": "Design Pattern Library",
+              "description": "Establish a library of security design patterns.",
               "level": "2",
-              "verification": "审查模式库"
+              "verification": "Review Mode Library"
             },
             {
               "id": "sd-2-2",
               "code": "SD-2.2",
-              "name": "模式应用",
-              "description": "应用安全设计模式。",
+              "name": "Mode Application",
+              "description": "Apply secure design patterns.",
               "level": "2",
-              "verification": "审查模式应用"
+              "verification": "Review Mode Application"
             },
             {
               "id": "sd-2-3",
               "code": "SD-2.3",
-              "name": "反模式识别",
-              "description": "识别和避免安全反模式。",
+              "name": "Anti-pattern recognition",
+              "description": "Identify and avoid security anti-patterns.",
               "level": "3",
-              "verification": "审查反模式识别"
+              "verification": "Review anti-pattern recognition"
             },
             {
               "id": "sd-2-4",
               "code": "SD-2.4",
-              "name": "架构评审",
-              "description": "进行安全架构评审。",
+              "name": "Architecture Review",
+              "description": "Conduct a security architecture review.",
               "level": "3",
-              "verification": "审查架构评审"
+              "verification": "Review of architectural assessment"
             }
           ]
         },
         {
           "id": "sd-crypto",
           "code": "SD.3",
-          "name": "密码设计",
-          "description": "设计密码学保护机制",
+          "name": "Password Design",
+          "description": "Design cryptographic protection mechanisms",
           "requirements": [
             {
               "id": "sd-3-1",
               "code": "SD-3.1",
-              "name": "加密设计",
-              "description": "设计数据加密机制。",
+              "name": "Encryption Design",
+              "description": "Design a data encryption mechanism.",
               "level": "2",
-              "verification": "审查加密设计"
+              "verification": "Review encryption design"
             },
             {
               "id": "sd-3-2",
               "code": "SD-3.2",
-              "name": "密钥设计",
-              "description": "设计密钥管理方案。",
+              "name": "Key Design",
+              "description": "Design a key management scheme.",
               "level": "2",
-              "verification": "审查密钥设计"
+              "verification": "Review key design"
             },
             {
               "id": "sd-3-3",
               "code": "SD-3.3",
-              "name": "认证设计",
-              "description": "设计认证机制。",
+              "name": "Certification Design",
+              "description": "Design a certification mechanism.",
               "level": "2",
-              "verification": "审查认证设计"
+              "verification": "Review and Certification Design"
             },
             {
               "id": "sd-3-4",
               "code": "SD-3.4",
-              "name": "协议设计",
-              "description": "设计安全通信协议。",
+              "name": "Protocol Design",
+              "description": "Design a secure communication protocol.",
               "level": "3",
-              "verification": "审查协议设计"
+              "verification": "Review Agreement Design"
             }
           ]
         }
@@ -456,91 +461,111 @@
     {
       "id": "secure-implementation",
       "code": "SI",
-      "name": "安全实现",
-      "description": "安全地实现产品功能",
-      "requirements": 8,
+      "name": "Safe implementation",
+      "description": "Safely implement product features",
+      "requirements": 10,
       "subcategories": [
         {
           "id": "si-coding",
           "code": "SI.1",
-          "name": "安全编码",
-          "description": "实施安全编码实践",
+          "name": "Secure Coding",
+          "description": "Implement secure coding practices",
           "requirements": [
             {
               "id": "si-1-1",
               "code": "SI-1.1",
-              "name": "编码标准",
-              "description": "遵循安全编码标准。",
+              "name": "Encoding standard",
+              "description": "Follow safe coding standards.",
               "level": "1",
-              "verification": "审查编码标准"
+              "verification": "Review coding standards"
             },
             {
               "id": "si-1-2",
               "code": "SI-1.2",
-              "name": "静态分析",
-              "description": "使用静态分析工具。",
+              "name": "Static analysis",
+              "description": "Use static analysis tools.",
               "level": "2",
-              "verification": "审查静态分析"
+              "verification": "Review Static Analysis"
             },
             {
               "id": "si-1-3",
               "code": "SI-1.3",
-              "name": "代码审查",
-              "description": "进行安全代码审查。",
+              "name": "Code Review",
+              "description": "Conduct a security code review.",
               "level": "2",
-              "verification": "审查代码审查"
+              "verification": "Review code review"
             },
             {
               "id": "si-1-4",
               "code": "SI-1.4",
-              "name": "漏洞修复",
-              "description": "修复代码安全漏洞。",
+              "name": "Vulnerability Fix",
+              "description": "Fix code security vulnerabilities.",
               "level": "2",
-              "verification": "审查漏洞修复"
+              "verification": "Review and fix vulnerabilities"
             }
           ]
         },
         {
           "id": "si-build",
           "code": "SI.2",
-          "name": "安全构建",
-          "description": "安全地构建产品",
+          "name": "Safe construction",
+          "description": "Build products safely",
           "requirements": [
             {
               "id": "si-2-1",
               "code": "SI-2.1",
-              "name": "构建环境",
-              "description": "保护构建环境安全。",
+              "name": "Build environment",
+              "description": "Protect the construction environment's safety.",
               "level": "2",
-              "verification": "审查构建环境"
+              "verification": "Review the build environment"
             },
             {
               "id": "si-2-2",
               "code": "SI-2.2",
-              "name": "依赖管理",
-              "description": "管理第三方依赖安全。",
+              "name": "Dependency Management",
+              "description": "Manage the security of third-party dependencies.",
               "level": "2",
-              "verification": "审查依赖管理"
+              "verification": "Review dependency management"
             },
             {
               "id": "si-2-3",
               "code": "SI-2.3",
-              "name": "构建验证",
-              "description": "验证构建产物完整性。",
+              "name": "Build verification",
+              "description": "Verify the integrity of the build artifacts.",
               "level": "3",
-              "verification": "审查构建验证"
+              "verification": "Review and verify construction"
             },
             {
               "id": "si-2-4",
               "code": "SI-2.4",
-              "name": "签名发布",
-              "description": "对发布产物进行签名。",
+              "name": "Signed release",
+              "description": "Sign the released products.",
               "level": "3",
-              "verification": "审查签名发布"
+              "verification": "Review and publish signature"
+            },
+            {
+              "id": "si-2-5",
+              "code": "SI-2.5",
+              "name": "Build integrity verification",
+              "description": "Perform integrity checks on build artifacts and retain records for auditability.",
+              "level": "2",
+              "verification": "Review build artifact integrity check records"
+            },
+            {
+              "id": "si-2-6",
+              "code": "SI-2.6",
+              "name": "Build traceability",
+              "description": "Ensure the build process, toolchain versions, and released artifacts are traceable.",
+              "level": "2",
+              "verification": "Review build pipeline traceability records"
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "source": {
+    "type": "official-standard-catalog",
+    "primaryUrl": "https://webstore.iec.ch/en/publication/33615"
+  }
 }

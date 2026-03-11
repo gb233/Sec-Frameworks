@@ -106,8 +106,8 @@ export default async function FrameworksPage() {
               </h1>
               <p className="text-slate-600 text-base sm:text-lg max-w-3xl mb-6">
                 {isZh
-                  ? '按地域与类型浏览全部框架，优先进入评估、映射和报告工作流。'
-                  : 'Browse all frameworks by region and type, then jump directly into assessment, mapping, and reporting workflows.'}
+                  ? '按地域与类型浏览全部框架，优先进入评估和报告工作流。'
+                  : 'Browse all frameworks by region and type, then jump directly into assessment and reporting workflows.'}
               </p>
 
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -131,16 +131,16 @@ export default async function FrameworksPage() {
               </p>
               <div className="space-y-3 text-sm">
                 <Link
-                  href="/frameworks/owasp-samm/assessment"
+                  href="/frameworks/owasp-samm"
                   className="block rounded-xl border border-slate-700 bg-slate-800/70 px-4 py-3 hover:border-cyan-400"
                 >
-                  {isZh ? '开始成熟度评估' : 'Start Maturity Assessment'}
+                  {isZh ? '开始框架评估' : 'Start Framework Assessment'}
                 </Link>
                 <Link
-                  href="/frameworks/owasp-samm/mappings"
+                  href="/frameworks/owasp-samm/report"
                   className="block rounded-xl border border-slate-700 bg-slate-800/70 px-4 py-3 hover:border-cyan-400"
                 >
-                  {isZh ? '查看框架映射' : 'Open Framework Mappings'}
+                  {isZh ? '查看评估报告' : 'Open Assessment Report'}
                 </Link>
                 <Link
                   href="/search"

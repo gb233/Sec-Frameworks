@@ -6,7 +6,6 @@ import {
   ArrowRight,
   BarChart3,
   Compass,
-  GitCompareArrows,
   PlayCircle,
   Search,
   ShieldCheck,
@@ -99,14 +98,14 @@ export default function HomePageClient({ frameworks, totalRequirements }: HomePa
         {
           title: '开始框架评估',
           desc: '从已有框架直接打分并记录证据。',
-          href: '/frameworks/owasp-samm/assessment',
+          href: '/frameworks/owasp-samm',
           icon: ShieldCheck,
         },
         {
-          title: '做框架映射分析',
-          desc: '查看 SAMM 与 ASVS 的映射关系。',
-          href: '/frameworks/owasp-samm/mappings/owasp-asvs',
-          icon: GitCompareArrows,
+          title: '查看评估报告',
+          desc: '汇总已评估控制项并导出报告。',
+          href: '/frameworks/owasp-samm/report',
+          icon: BarChart3,
         },
         {
           title: '全局搜索控制项',
@@ -117,16 +116,16 @@ export default function HomePageClient({ frameworks, totalRequirements }: HomePa
       ]
     : [
         {
-          title: 'Start Assessment',
+          title: 'Start Framework Assessment',
           desc: 'Score controls and capture evidence directly.',
-          href: '/frameworks/owasp-samm/assessment',
+          href: '/frameworks/owasp-samm',
           icon: ShieldCheck,
         },
         {
-          title: 'Run Mapping Analysis',
-          desc: 'Review SAMM-to-ASVS mapping coverage.',
-          href: '/frameworks/owasp-samm/mappings/owasp-asvs',
-          icon: GitCompareArrows,
+          title: 'Open Report',
+          desc: 'Review assessed controls and export a report.',
+          href: '/frameworks/owasp-samm/report',
+          icon: BarChart3,
         },
         {
           title: 'Search Controls',
@@ -147,10 +146,10 @@ export default function HomePageClient({ frameworks, totalRequirements }: HomePa
         },
         {
           step: '02',
-          title: '执行映射',
+          title: '执行评估',
           duration: '10 分钟',
-          desc: '通过框架映射识别已覆盖和未覆盖控制项，定位改进重点。',
-          href: '/frameworks/owasp-samm/mappings',
+          desc: '在框架页逐项完成评估并记录证据，形成当前状态基线。',
+          href: '/frameworks/owasp-samm',
         },
         {
           step: '03',
@@ -170,10 +169,10 @@ export default function HomePageClient({ frameworks, totalRequirements }: HomePa
         },
         {
           step: '02',
-          title: 'Map Controls',
+          title: 'Run Assessment',
           duration: '10 min',
-          desc: 'Use mappings to identify covered and uncovered controls quickly.',
-          href: '/frameworks/owasp-samm/mappings',
+          desc: 'Assess each control on the framework page and capture evidence.',
+          href: '/frameworks/owasp-samm',
         },
         {
           step: '03',
@@ -206,7 +205,7 @@ export default function HomePageClient({ frameworks, totalRequirements }: HomePa
                 {isZh ? '任务驱动的合规工作台' : 'Task-Driven Compliance Workspace'}
               </p>
               <h1 className="text-4xl sm:text-5xl font-semibold text-slate-900 mb-4 text-balance">
-                {isZh ? '安规框架集成平台' : 'Security Framework Integration Platform'}
+                {isZh ? 'CISO助手' : 'Ciso-Assistant'}
               </h1>
               <p className="text-slate-600 text-base sm:text-lg max-w-2xl mb-7 text-balance">{t.common.appDescription}</p>
 
@@ -285,8 +284,8 @@ export default function HomePageClient({ frameworks, totalRequirements }: HomePa
               <h2 className="text-2xl font-semibold text-slate-900">{isZh ? '任务流' : 'Workflow'}</h2>
               <p className="text-sm text-slate-600 mt-1">
                 {isZh
-                  ? '从基线评估到映射分析再到报告导出，按照可执行顺序推进。'
-                  : 'Move from baseline assessment to mapping and final report export.'}
+                  ? '从基线评估到报告导出，按照可执行顺序推进。'
+                  : 'Move from baseline assessment to final report export.'}
               </p>
             </div>
             <Link href="/frameworks" className="text-sm text-cyan-700 hover:text-cyan-900 inline-flex items-center gap-1">
@@ -357,7 +356,7 @@ export default function HomePageClient({ frameworks, totalRequirements }: HomePa
                     : 'No local assessment history detected yet. Start with one baseline framework.'}
                 </p>
                 <Link
-                  href="/frameworks/owasp-samm/assessment"
+                  href="/frameworks/owasp-samm"
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-700 text-white hover:bg-cyan-800"
                 >
                   <PlayCircle className="w-4 h-4" />

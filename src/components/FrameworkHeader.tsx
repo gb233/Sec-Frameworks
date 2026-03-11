@@ -4,6 +4,11 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { useLanguage } from './LanguageProvider';
 import LanguageSwitcher from './LanguageSwitcher';
+import {
+  ASSESSMENT_STORAGE_KEY,
+  isRequirementAssessed,
+  normalizeAssessmentData,
+} from '@/lib/assessment-model';
 
 interface FrameworkHeaderProps {
   frameworkId: string;
@@ -26,12 +31,15 @@ export default function FrameworkHeader({ frameworkId, totalRequirements }: Fram
     // Load progress from localStorage
     const loadProgress = () => {
       try {
-        const stored = localStorage.getItem('security-framework-assessments');
+        const stored = localStorage.getItem(ASSESSMENT_STORAGE_KEY);
         if (stored) {
           const allAssessments = JSON.parse(stored);
           const frameworkData = allAssessments[frameworkId];
           if (frameworkData?.assessments) {
-            const assessedCount = Object.keys(frameworkData.assessments).length;
+            const assessedCount = Object.values(frameworkData.assessments)
+              .map((assessment) => normalizeAssessmentData(assessment))
+              .filter(isRequirementAssessed)
+              .length;
             const completionRate = totalRequirements > 0
               ? Math.round((assessedCount / totalRequirements) * 100)
               : 0;

@@ -8,35 +8,34 @@ import { useLanguage } from './LanguageProvider';
 interface FrameworkSelectorProps {
   currentFramework: Framework;
   allFrameworks: FrameworkMeta[];
+  variant?: 'default' | 'sidebar-dark';
 }
 
-export default function FrameworkSelector({ currentFramework, allFrameworks }: FrameworkSelectorProps) {
+export default function FrameworkSelector({
+  currentFramework,
+  allFrameworks,
+  variant = 'default'
+}: FrameworkSelectorProps) {
   const [isOpen, setIsOpen] = useState(false);
   const { language } = useLanguage();
   const isZh = language === 'zh';
+  const isSidebarDark = variant === 'sidebar-dark';
+
+  const triggerClassName = isSidebarDark
+    ? 'w-full flex items-center justify-between gap-2 cursor-pointer px-2 py-1.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 transition-colors'
+    : 'w-full flex items-center justify-between gap-2 cursor-pointer hover:bg-cyan-50 transition-colors px-2 py-1.5 rounded-lg border border-slate-200 bg-white';
 
   return (
     <>
-      {/* Current Framework Button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="w-full flex items-center gap-3 cursor-pointer hover:bg-cyan-50 transition-colors p-2 -m-2 rounded-lg"
+        className={triggerClassName}
       >
-        <div className="w-10 h-10 bg-cyan-700 rounded-lg flex items-center justify-center flex-shrink-0">
-          <span className="text-white font-bold text-xs">
-            {currentFramework.id.slice(0, 4).toUpperCase()}
-          </span>
-        </div>
-        <div className="flex-1 min-w-0 text-left">
-          <div className="font-semibold text-slate-900 text-sm">
-            {currentFramework.name}
-          </div>
-          <div className="text-xs text-slate-500">
-            v{currentFramework.version}
-          </div>
-        </div>
+        <span className={`font-semibold text-sm truncate text-left ${isSidebarDark ? 'text-white' : 'text-slate-900'}`}>
+          {currentFramework.name}
+        </span>
         <svg
-          className="w-4 h-4 text-slate-400"
+          className={`w-4 h-4 ${isSidebarDark ? 'text-slate-300' : 'text-slate-400'}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -52,7 +51,7 @@ export default function FrameworkSelector({ currentFramework, allFrameworks }: F
           onClick={() => setIsOpen(false)}
         >
           <div
-            className="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[80vh] overflow-hidden"
+            className="bg-white rounded-xl shadow-2xl max-w-md w-full max-h-[80vh] overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-4 border-b border-slate-200 bg-cyan-50/45 flex items-center justify-between">
@@ -72,8 +71,8 @@ export default function FrameworkSelector({ currentFramework, allFrameworks }: F
               </button>
             </div>
 
-            <div className="p-4 overflow-y-auto max-h-[60vh]">
-              <div className="space-y-3">
+            <div className="p-2 overflow-y-auto max-h-[60vh]">
+              <div className="space-y-1">
                 {allFrameworks.map((fw) => {
                   const isCurrent = fw.id === currentFramework.id;
 
@@ -81,46 +80,15 @@ export default function FrameworkSelector({ currentFramework, allFrameworks }: F
                     <Link
                       key={fw.id}
                       href={`/frameworks/${fw.id}`}
-                      className={`w-full flex items-start gap-4 p-4 rounded-xl text-left transition-colors ${
+                      className={`w-full block px-3 py-2 rounded-lg text-sm transition-colors truncate ${
                         isCurrent
-                          ? 'bg-cyan-50 border-2 border-cyan-600'
-                          : 'border border-slate-200 hover:border-cyan-300 hover:bg-cyan-50'
+                          ? 'bg-cyan-50 text-cyan-800 font-semibold'
+                          : 'text-slate-700 hover:bg-cyan-50'
                       }`}
                       onClick={() => setIsOpen(false)}
+                      title={fw.name}
                     >
-                      <div
-                        className={`w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                          isCurrent ? 'bg-cyan-700' : 'bg-slate-200'
-                        }`}
-                      >
-                        <span
-                          className={`font-bold text-lg ${
-                            isCurrent ? 'text-white' : 'text-slate-600'
-                          }`}
-                        >
-                          {fw.id.slice(0, 4).toUpperCase()}
-                        </span>
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2">
-                          <span className="font-semibold text-slate-900">
-                            {fw.name} {fw.version}
-                          </span>
-                          {isCurrent && (
-                            <span className="px-2 py-0.5 text-xs bg-cyan-100 text-cyan-700 rounded-full">
-                              {isZh ? '当前' : 'Current'}
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-sm text-slate-600 mt-1 line-clamp-2">
-                          {fw.description}
-                        </p>
-                        <div className="flex items-center gap-4 mt-2 text-xs text-slate-500">
-                          <span>{fw.requirements} {isZh ? '要求' : 'requirements'}</span>
-                          <span>•</span>
-                          <span>{fw.domain}</span>
-                        </div>
-                      </div>
+                      {fw.name}
                     </Link>
                   );
                 })}

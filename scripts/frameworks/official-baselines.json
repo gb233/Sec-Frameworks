@@ -28,7 +28,9 @@
       "sourceVersion": "SP 800-218 v1.1 (2022-02-03)"
     },
     "nist-csf-2.0": {
-      "expectedRequirements": 52,
+      "expectedRequirements": 106,
+      "expectedControls": 106,
+      "expectedRubrics": 0,
       "source": "Sammy Public Browse Snapshot",
       "sourceUrl": "https://sammy.codific.com/browse/nist-csf-20",
       "canonicalLanguage": "en",
@@ -41,7 +43,7 @@
       "source": "Sammy Public Browse Snapshot",
       "sourceUrl": "https://sammy.codific.com/browse/nist-800-53-v5",
       "canonicalLanguage": "en",
-      "sourceVersion": "Sammy snapshot 2026-02-26",
+      "sourceVersion": "NIST SP 800-53 Rev.5.2.0",
       "expectedCategories": 20,
       "expectedSubcategories": 993
     },
@@ -68,7 +70,7 @@
       "source": "Sammy Public Browse Snapshot",
       "sourceUrl": "https://sammy.codific.com/browse/cis-critical-security-controls",
       "canonicalLanguage": "en",
-      "sourceVersion": "Sammy snapshot 2026-02-26",
+      "sourceVersion": "CIS Controls v8.1",
       "expectedCategories": 18,
       "expectedSubcategories": 153
     },
@@ -83,6 +85,8 @@
     },
     "dsomm": {
       "expectedRequirements": 378,
+      "expectedControls": 189,
+      "expectedRubrics": 189,
       "source": "Sammy Public Browse Snapshot",
       "sourceUrl": "https://sammy.codific.com/browse/dsomm",
       "canonicalLanguage": "en",
@@ -131,7 +135,7 @@
       "source": "ISO/IEC 27001:2022 official standard (ISO webstore listing)",
       "sourceUrl": "https://www.iso.org/standard/82875.html",
       "canonicalLanguage": "en",
-      "sourceVersion": "ISO/IEC 27001:2022"
+      "sourceVersion": "ISO/IEC 27001:2022 + Amd1:2024"
     },
     "iso-27002-2022": {
       "expectedRequirements": 93,
@@ -172,12 +176,32 @@
       "canonicalLanguage": "zh",
       "sourceVersion": "GB/T 22239-2019"
     },
-    "guomi-sm": {
-      "expectedRequirements": 45,
-      "source": "China National Standard platform entry for Guomi algorithm standard",
-      "sourceUrl": "https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=7803DE42D3BC5E80B0C3E5D8E873D56A",
+    "cn-cybersecurity-law": {
+      "expectedRequirements": 81,
+      "expectedCategories": 7,
+      "expectedSubcategories": 7,
+      "source": "Official law PDF (Cybersecurity Law amended in 2025)",
+      "sourceUrl": "https://www.ssf.gov.cn/portal/rootfiles/2026/02/27/1773947155578281-1773947155587379.pdf",
       "canonicalLanguage": "zh",
-      "sourceVersion": "GB/T 32907-2016 (SM4)"
+      "sourceVersion": "Adopted 2016-11-07; amended 2025-10-28; effective 2026-01-01"
+    },
+    "cn-data-security-law": {
+      "expectedRequirements": 55,
+      "expectedCategories": 7,
+      "expectedSubcategories": 7,
+      "source": "Official reposted full text PDF (Data Security Law of the PRC)",
+      "sourceUrl": "https://fgw.sh.gov.cn/cmsres/b5/b5670659844e4e849fe538a3ba845d72/a62449d5a12ac0467a3d71457d45f13f.pdf",
+      "canonicalLanguage": "zh",
+      "sourceVersion": "Adopted 2021-06-10; effective 2021-09-01"
+    },
+    "cn-personal-information-protection-law": {
+      "expectedRequirements": 74,
+      "expectedCategories": 8,
+      "expectedSubcategories": 8,
+      "source": "Official law PDF (Personal Information Protection Law of the PRC)",
+      "sourceUrl": "https://www.ssf.gov.cn/portal/rootimages/uploadimg/1641708111970375/1641708111970375.pdf",
+      "canonicalLanguage": "zh",
+      "sourceVersion": "Adopted 2021-08-20; effective 2021-11-01"
     },
     "nist-800-161": {
       "expectedRequirements": 88,
@@ -193,7 +217,59 @@
       "source": "PCI SSC official document library (PCI DSS v4.0.1 listing/download endpoint)",
       "sourceUrl": "https://www.pcisecuritystandards.org/document_library/",
       "canonicalLanguage": "en",
-      "sourceVersion": "PCI DSS v4.0.1 (download endpoint verified 2026-02-26)"
+      "sourceVersion": "PCI DSS v4.0.1"
+    },
+    "eu-dora": {
+      "expectedRequirements": 12,
+      "source": "European Union official publication",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
+      "canonicalLanguage": "en",
+      "sourceVersion": "Entered into force 2023-01-16; applies from 2025-01-17"
+    },
+    "eu-ai-act": {
+      "expectedRequirements": 12,
+      "source": "European Union official publication",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "canonicalLanguage": "en",
+      "sourceVersion": "Entered into force 2024-08-01; phased application"
+    },
+    "eu-cyber-resilience-act": {
+      "expectedRequirements": 12,
+      "source": "European Union official publication",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+      "canonicalLanguage": "en",
+      "sourceVersion": "Entered into force 2024-12-10; main obligations apply from 2027-12-11"
+    },
+    "owasp-api-top10-2023": {
+      "expectedRequirements": 10,
+      "source": "OWASP Foundation official publication",
+      "sourceUrl": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/",
+      "canonicalLanguage": "en",
+      "sourceVersion": "OWASP API Security Top 10 (2023 edition)"
+    },
+    "owasp-masvs-2.1": {
+      "expectedRequirements": 12,
+      "source": "OWASP Foundation official publication",
+      "sourceUrl": "https://github.com/OWASP/owasp-masvs/releases/tag/v2.1.0",
+      "canonicalLanguage": "en",
+      "sourceVersion": "MASVS v2.1.0"
+    },
+    "owasp-asvs-5.0": {
+      "expectedRequirements": 12,
+      "source": "OWASP Foundation official publication",
+      "sourceUrl": "https://github.com/OWASP/ASVS/releases/tag/v5.0.0",
+      "canonicalLanguage": "en",
+      "sourceVersion": "OWASP ASVS v5.0.0"
+    },
+    "eu-gdpr": {
+      "expectedRequirements": 99,
+      "expectedCategories": 11,
+      "expectedSubcategories": 11,
+      "source": "EUR-Lex consolidated GDPR text",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02016R0679-20160504",
+      "statusUrl": "https://commission.europa.eu/law/law-topic/data-protection/legal-framework-eu-data-protection_en",
+      "canonicalLanguage": "en",
+      "sourceVersion": "Regulation (EU) 2016/679; applicable from 2018-05-25"
     }
   },
   "meta": {

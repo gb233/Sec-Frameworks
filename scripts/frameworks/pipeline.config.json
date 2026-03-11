@@ -2,7 +2,9 @@
   "defaultSourceLang": "en",
   "sourceLangOverrides": {
     "mlps-2.0": "zh",
-    "guomi-sm": "zh"
+    "cn-cybersecurity-law": "zh",
+    "cn-data-security-law": "zh",
+    "cn-personal-information-protection-law": "zh"
   },
   "translation": {
     "concurrency": 4,

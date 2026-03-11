@@ -1,20 +1,21 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-
-export interface AssessmentData {
-  score: 0 | 1 | 2 | 3;
-  notes: string;
-  updatedAt: string;
-}
+import {
+  ASSESSMENT_STORAGE_KEY,
+  getAssessmentBandFromScore,
+  getAssessmentScore,
+  isRequirementAssessed,
+  normalizeAssessmentData,
+  type AssessmentData,
+  type AssessmentStatus,
+} from '@/lib/assessment-model';
 
 export interface FrameworkAssessment {
   frameworkId: string;
   assessments: Record<string, AssessmentData>;
   lastUpdated: string;
 }
-
-const STORAGE_KEY = 'security-framework-assessments';
 
 export function useAssessment(frameworkId: string) {
   const [assessments, setAssessments] = useState<Record<string, AssessmentData>>({});
@@ -23,12 +24,38 @@ export function useAssessment(frameworkId: string) {
   // Load assessments from localStorage on mount
   useEffect(() => {
     try {
-      const stored = localStorage.getItem(STORAGE_KEY);
+      const stored = localStorage.getItem(ASSESSMENT_STORAGE_KEY);
       if (stored) {
         const allAssessments: Record<string, FrameworkAssessment> = JSON.parse(stored);
         const frameworkData = allAssessments[frameworkId];
-        if (frameworkData) {
-          setAssessments(frameworkData.assessments);
+        if (frameworkData?.assessments) {
+          let hasMigration = false;
+          const normalizedAssessments: Record<string, AssessmentData> = {};
+
+          Object.entries(frameworkData.assessments).forEach(([reqId, data]) => {
+            const normalized = normalizeAssessmentData(data);
+            normalizedAssessments[reqId] = normalized;
+
+            // If shape was legacy or invalid, normalized result differs in structure.
+            if (
+              !data ||
+              typeof data !== 'object' ||
+              !('assessmentStatus' in data)
+            ) {
+              hasMigration = true;
+            }
+          });
+
+          setAssessments(normalizedAssessments);
+
+          if (hasMigration) {
+            allAssessments[frameworkId] = {
+              ...frameworkData,
+              assessments: normalizedAssessments,
+              lastUpdated: new Date().toISOString(),
+            };
+            localStorage.setItem(ASSESSMENT_STORAGE_KEY, JSON.stringify(allAssessments));
+          }
         }
       }
     } catch (error) {
@@ -40,7 +67,7 @@ export function useAssessment(frameworkId: string) {
   // Save assessments to localStorage
   const saveAssessments = useCallback((newAssessments: Record<string, AssessmentData>) => {
     try {
-      const stored = localStorage.getItem(STORAGE_KEY);
+      const stored = localStorage.getItem(ASSESSMENT_STORAGE_KEY);
       const allAssessments: Record<string, FrameworkAssessment> = stored ? JSON.parse(stored) : {};
 
       allAssessments[frameworkId] = {
@@ -49,7 +76,7 @@ export function useAssessment(frameworkId: string) {
         lastUpdated: new Date().toISOString()
       };
 
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(allAssessments));
+      localStorage.setItem(ASSESSMENT_STORAGE_KEY, JSON.stringify(allAssessments));
     } catch (error) {
       console.error('Failed to save assessments:', error);
     }
@@ -59,9 +86,12 @@ export function useAssessment(frameworkId: string) {
   const updateAssessment = useCallback((reqId: string, data: Omit<AssessmentData, 'updatedAt'>) => {
     setAssessments(prev => {
       const newAssessments = {
-        ...prev,
-        [reqId]: { ...data, updatedAt: new Date().toISOString() }
+        ...prev
       };
+
+      const normalized = normalizeAssessmentData({ ...data, updatedAt: new Date().toISOString() });
+      newAssessments[reqId] = normalized;
+
       saveAssessments(newAssessments);
       return newAssessments;
     });
@@ -74,25 +104,39 @@ export function useAssessment(frameworkId: string) {
 
   // Calculate progress statistics
   const getProgress = useCallback((totalRequirements: number) => {
-    const assessedCount = Object.keys(assessments).length;
+    const assessedEntries = Object.values(assessments).filter(isRequirementAssessed);
+    const assessedCount = assessedEntries.length;
     const completionRate = totalRequirements > 0 ? (assessedCount / totalRequirements) * 100 : 0;
 
-    const scoreDistribution = { 0: 0, 1: 0, 2: 0, 3: 0 };
+    const assessmentStatusDistribution: Record<AssessmentStatus, number> = {
+      UNASSESSED: 0,
+      NOT_APPLICABLE: 0,
+      NOT_STARTED: 0,
+      IN_PROGRESS: 0,
+      IMPLEMENTED: 0,
+      VERIFIED_EFFECTIVE: 0,
+    };
     let totalScore = 0;
+    let scoredCount = 0;
 
-    Object.values(assessments).forEach(assessment => {
-      scoreDistribution[assessment.score]++;
-      totalScore += assessment.score;
+    assessedEntries.forEach((assessment) => {
+      assessmentStatusDistribution[assessment.assessmentStatus] += 1;
+      const score = getAssessmentScore(assessment.assessmentStatus);
+      if (score !== null) {
+        totalScore += score;
+        scoredCount += 1;
+      }
     });
+    assessmentStatusDistribution.UNASSESSED = Math.max(totalRequirements - assessedCount, 0);
 
-    const averageScore = assessedCount > 0 ? (totalScore / assessedCount) : 0;
-    const assessmentBand = averageScore < 1 ? 'initial' : averageScore < 2 ? 'developing' : averageScore < 3 ? 'managed' : 'optimized';
+    const averageScore = scoredCount > 0 ? (totalScore / scoredCount) : 0;
+    const assessmentBand = getAssessmentBandFromScore(averageScore);
 
     return {
       assessedCount,
       totalRequirements,
       completionRate: Math.round(completionRate),
-      scoreDistribution,
+      assessmentStatusDistribution,
       averageScore: Math.round(averageScore * 10) / 10,
       assessmentBand
     };
@@ -102,11 +146,11 @@ export function useAssessment(frameworkId: string) {
   const clearAssessments = useCallback(() => {
     setAssessments({});
     try {
-      const stored = localStorage.getItem(STORAGE_KEY);
+      const stored = localStorage.getItem(ASSESSMENT_STORAGE_KEY);
       if (stored) {
         const allAssessments: Record<string, FrameworkAssessment> = JSON.parse(stored);
         delete allAssessments[frameworkId];
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(allAssessments));
+        localStorage.setItem(ASSESSMENT_STORAGE_KEY, JSON.stringify(allAssessments));
       }
     } catch (error) {
       console.error('Failed to clear assessments:', error);

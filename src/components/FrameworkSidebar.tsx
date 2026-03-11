@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { Framework, FrameworkMeta } from '@/lib/data-loader';
 import FrameworkSelector from './FrameworkSelector';
@@ -9,159 +9,173 @@ import { useLanguage } from './LanguageProvider';
 interface FrameworkSidebarProps {
   framework: Framework;
   allFrameworks: FrameworkMeta[];
+  selectedCategoryId?: string;
+  selectedSubcategoryId?: string;
 }
 
-export default function FrameworkSidebar({ framework, allFrameworks }: FrameworkSidebarProps) {
+export default function FrameworkSidebar({
+  framework,
+  allFrameworks,
+  selectedCategoryId,
+  selectedSubcategoryId
+}: FrameworkSidebarProps) {
   const { language } = useLanguage();
   const isZh = language === 'zh';
-  const [expandedCategories, setExpandedCategories] = useState<string[]>([framework.categories[0]?.id]);
-  const [expandedSubcategories, setExpandedSubcategories] = useState<string[]>([]);
 
-  const toggleCategory = (categoryId: string) => {
-    setExpandedCategories(prev =>
-      prev.includes(categoryId)
-        ? prev.filter(id => id !== categoryId)
-        : [...prev, categoryId]
-    );
-  };
+  const getControlRequirements = (subcategory: Framework['categories'][number]['subcategories'][number]) =>
+    subcategory.requirements.filter((requirement) => requirement.questionType !== 'rubric');
 
-  const toggleSubcategory = (subcategoryId: string) => {
-    setExpandedSubcategories(prev =>
-      prev.includes(subcategoryId)
-        ? prev.filter(id => id !== subcategoryId)
-        : [...prev, subcategoryId]
-    );
-  };
+  const initialExpandedCategoryIds = useMemo(() => {
+    const ids = new Set<string>();
+    if (framework.categories[0]) ids.add(framework.categories[0].id);
+    if (selectedCategoryId) ids.add(selectedCategoryId);
+    return Array.from(ids);
+  }, [framework.categories, selectedCategoryId]);
 
-  // Calculate stats
-  const totalRequirements = framework.categories.reduce(
-    (sum, cat) => sum + cat.subcategories.reduce((acc, sub) => acc + sub.requirements.length, 0),
-    0
+  const [expandedCategoryIds, setExpandedCategoryIds] = useState<string[]>(initialExpandedCategoryIds);
+
+  useEffect(() => {
+    setExpandedCategoryIds(initialExpandedCategoryIds);
+  }, [framework.id, initialExpandedCategoryIds]);
+
+  const isCategoryExpanded = useCallback(
+    (categoryId: string) => expandedCategoryIds.includes(categoryId),
+    [expandedCategoryIds]
   );
-  const totalSubcategories = framework.categories.reduce(
-    (sum, cat) => sum + cat.subcategories.length,
-    0
-  );
+
+  const toggleCategory = useCallback((categoryId: string) => {
+    setExpandedCategoryIds((current) => {
+      if (current.includes(categoryId)) {
+        return current.filter((id) => id !== categoryId);
+      }
+      return [...current, categoryId];
+    });
+  }, []);
 
   return (
-    <aside className="w-72 border-r border-slate-200 bg-white/90 backdrop-blur flex flex-col h-full">
-      {/* Framework Info - Clickable */}
-      <div className="p-4 border-b border-slate-200 bg-cyan-50/35">
-        <FrameworkSelector
-          currentFramework={framework}
-          allFrameworks={allFrameworks}
-        />
+    <aside className="w-80 border-r border-slate-900/70 bg-[#232b49] text-slate-200 flex flex-col h-full">
+      <div className="p-4 border-b border-white/15">
+        <div className="flex items-center gap-2 text-sm">
+          <Link
+            href="/frameworks"
+            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-slate-200 hover:text-white hover:bg-white/10 transition-colors"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10.5l9-7 9 7M5.25 9.5v9h13.5v-9" />
+            </svg>
+            <span>{isZh ? '主页' : 'Home'}</span>
+          </Link>
+          <Link
+            href={`/frameworks/${framework.id}`}
+            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-slate-200 hover:text-white hover:bg-white/10 transition-colors"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span>{isZh ? '浏览框架' : 'Browse Framework'}</span>
+          </Link>
+        </div>
 
-        <div className="mt-3 text-xs text-slate-500 space-y-1">
-          <div className="flex justify-between">
-            <span>{isZh ? '安全要求' : 'Requirements'}</span>
-            <span className="font-medium text-slate-700">{totalRequirements}</span>
-          </div>
-          <div className="flex justify-between">
-            <span>{isZh ? '分类' : 'Categories'}</span>
-            <span className="font-medium text-slate-700">{framework.categories.length}</span>
-          </div>
-          <div className="flex justify-between">
-            <span>{isZh ? '子分类' : 'Subcategories'}</span>
-            <span className="font-medium text-slate-700">{totalSubcategories}</span>
-          </div>
+        <div className="mt-3">
+          <FrameworkSelector
+            currentFramework={framework}
+            allFrameworks={allFrameworks}
+            variant="sidebar-dark"
+          />
         </div>
       </div>
 
-      {/* Tree Navigation */}
-      <div className="flex-1 overflow-y-auto py-2">
-        {framework.categories.map((category) => {
-          const isExpanded = expandedCategories.includes(category.id);
-          const categoryRequirementCount = category.subcategories.reduce(
-            (sum, sub) => sum + sub.requirements.length,
-            0
-          );
+      <div className="flex-1 overflow-y-auto px-3 py-3">
+        <p className="px-2 text-[11px] uppercase tracking-[0.1em] text-slate-400 mb-2">
+          {isZh ? '框架结构' : 'Framework Structure'}
+        </p>
 
-          return (
-            <div key={category.id} className="mb-1">
-              <button
-                onClick={() => toggleCategory(category.id)}
-                className={`w-full flex items-center gap-2 px-3 py-2 text-sm rounded-r-lg ${
-                  isExpanded
-                    ? 'font-medium text-cyan-800 bg-cyan-50'
-                    : 'text-slate-600 hover:bg-slate-50'
-                }`}
-              >
-                <svg
-                  className={`w-4 h-4 ${isExpanded ? '' : 'text-slate-400'}`}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d={isExpanded ? 'M19 9l-7 7-7-7' : 'M9 5l7 7-7 7'}
-                  />
-                </svg>
-                <span className="flex-1 text-left">{category.code} {category.name}</span>
-                <span className={`text-xs ${isExpanded ? 'text-cyan-700' : 'text-slate-400'}`}>
-                  {categoryRequirementCount}
-                </span>
-              </button>
+        <Link
+          href={`/frameworks/${framework.id}`}
+          className={`mb-2 flex items-center justify-between rounded-md px-2 py-1.5 text-sm transition-colors ${
+            !selectedCategoryId && !selectedSubcategoryId
+              ? 'bg-white/15 text-white'
+              : 'text-slate-300 hover:bg-white/10 hover:text-white'
+          }`}
+        >
+          <span>{isZh ? '全部要求' : 'All requirements'}</span>
+          <span className="text-xs text-slate-400">
+            {framework.categories.reduce(
+              (sum, category) => sum + category.subcategories.reduce((acc, sub) => acc + getControlRequirements(sub).length, 0),
+              0
+            )}
+          </span>
+        </Link>
 
-              {isExpanded && (
-                <div className="ml-4 border-l-2 border-slate-100">
-                  {category.subcategories.map((subcategory) => {
-                    const isSubExpanded = expandedSubcategories.includes(subcategory.id);
+        <div className="space-y-2">
+          {framework.categories.map((category) => {
+            const activeCategory = selectedCategoryId === category.id && !selectedSubcategoryId;
+            const expanded = isCategoryExpanded(category.id);
+            const categoryRequirementCount = category.subcategories.reduce(
+              (sum, sub) => sum + getControlRequirements(sub).length,
+              0
+            );
 
-                    return (
-                      <div key={subcategory.id} className="mb-0.5">
-                        <button
-                          onClick={() => toggleSubcategory(subcategory.id)}
-                          className={`w-full flex items-center gap-2 px-3 py-1.5 text-sm rounded-r-md ${
-                            isSubExpanded
-                              ? 'text-cyan-800 bg-cyan-50 font-medium'
-                              : 'text-slate-600 hover:bg-slate-50'
+            return (
+              <section key={category.id} className="rounded-md">
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => toggleCategory(category.id)}
+                    className="inline-flex h-7 w-7 items-center justify-center rounded text-slate-300 hover:bg-white/10 hover:text-white transition-colors"
+                    aria-label={expanded ? (isZh ? '折叠分类' : 'Collapse category') : (isZh ? '展开分类' : 'Expand category')}
+                    aria-expanded={expanded}
+                  >
+                    <svg
+                      className={`h-4 w-4 transition-transform ${expanded ? 'rotate-0' : '-rotate-90'}`}
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+
+                  <Link
+                    href={`/frameworks/${framework.id}?category=${encodeURIComponent(category.id)}`}
+                    className={`flex min-w-0 flex-1 items-center justify-between rounded-md px-2 py-1.5 text-sm transition-colors ${
+                      activeCategory
+                        ? 'bg-white/15 text-white'
+                        : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    <span className="truncate">{category.name}</span>
+                    <span className="ml-2 text-xs text-slate-400">{categoryRequirementCount}</span>
+                  </Link>
+                </div>
+
+                {expanded && (
+                  <div className="ml-7 mt-1 border-l border-white/20 pl-3 space-y-1">
+                    {category.subcategories.map((subcategory) => {
+                      const activeSubcategory = selectedSubcategoryId === subcategory.id;
+                      const subcategoryRequirements = getControlRequirements(subcategory).length;
+                      return (
+                        <Link
+                          key={subcategory.id}
+                          href={`/frameworks/${framework.id}?category=${encodeURIComponent(category.id)}&subcategory=${encodeURIComponent(subcategory.id)}`}
+                          className={`flex items-center justify-between rounded-md px-2 py-1.5 text-sm transition-colors ${
+                            activeSubcategory
+                              ? 'bg-white/15 text-white'
+                              : 'text-slate-300 hover:bg-white/10 hover:text-white'
                           }`}
                         >
-                          <svg
-                            className={`w-3 h-3 ${isSubExpanded ? '' : 'text-slate-400'}`}
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d={isSubExpanded ? 'M19 9l-7 7-7-7' : 'M9 5l7 7-7 7'}
-                            />
-                          </svg>
-                          <span className="flex-1 text-left">{subcategory.code} {subcategory.name}</span>
-                          <span className={`text-xs ${isSubExpanded ? 'text-cyan-700' : 'text-slate-400'}`}>
-                            {subcategory.requirements.length}
-                          </span>
-                        </button>
-
-                        {isSubExpanded && (
-                          <div className="ml-4 py-1">
-                            {subcategory.requirements.map((req) => (
-                              <Link
-                                key={req.id}
-                                href={`/frameworks/${framework.id}/requirements/${req.id}`}
-                                className="block px-3 py-1 text-xs text-slate-500 hover:text-cyan-700 hover:bg-cyan-50 rounded flex items-center gap-2"
-                              >
-                                <span className="w-1.5 h-1.5 rounded-full bg-gray-300" />
-                                {req.code} {req.name}
-                              </Link>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          );
-        })}
+                          <span className="truncate">{subcategory.name}</span>
+                          <span className="ml-2 text-xs text-slate-400">{subcategoryRequirements}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+            );
+          })}
+        </div>
       </div>
     </aside>
   );

@@ -27,11 +27,13 @@ export default async function FrameworkReportPage({ params }: Props) {
 
   const allRequirements = framework.categories.flatMap(category =>
     category.subcategories.flatMap(subcategory =>
-      subcategory.requirements.map(req => ({
+      subcategory.requirements
+        .filter((req) => req.questionType !== 'rubric')
+        .map(req => ({
         ...req,
         categoryName: category.name,
         subcategoryName: subcategory.name
-      }))
+        }))
     )
   );
 
@@ -60,24 +62,6 @@ export default async function FrameworkReportPage({ params }: Props) {
               className="px-6 py-3 text-sm font-medium text-gray-500 hover:text-gray-700 border-b-2 border-transparent"
             >
               {isZh ? '框架结构' : 'Framework Structure'}
-            </Link>
-            <Link
-              href={`/frameworks/${framework.id}/description`}
-              className="px-6 py-3 text-sm font-medium text-gray-500 hover:text-gray-700 border-b-2 border-transparent"
-            >
-              {isZh ? '体系描述' : 'Description'}
-            </Link>
-            <Link
-              href={`/frameworks/${framework.id}/assessment`}
-              className="px-6 py-3 text-sm font-medium text-gray-500 hover:text-gray-700 border-b-2 border-transparent"
-            >
-              {isZh ? '成熟度评估' : 'Assessment'}
-            </Link>
-            <Link
-              href={`/frameworks/${framework.id}/mappings`}
-              className="px-6 py-3 text-sm font-medium text-gray-500 hover:text-gray-700 border-b-2 border-transparent"
-            >
-              {isZh ? '框架映射' : 'Mappings'}
             </Link>
             <button className="px-6 py-3 text-sm font-medium text-blue-600 border-b-2 border-blue-600">
               {isZh ? '评估报告' : 'Report'}

@@ -1,11 +1,11 @@
 {
   "id": "iso-27002-2022",
   "name": "ISO 27002:2022",
-  "fullName": "Information Security Controls",
+  "fullName": "ISO/IEC 27002:2022 Information Security Controls",
   "version": "2022",
   "type": "control",
   "domain": "cybersecurity",
-  "description": "Information security controls best practice guidance, providing guidelines for information security controls.",
+  "description": "ISO/IEC 27002:2022 is an international practice guide for information security controls, providing implementation guidance for the controls defined in ISO/IEC 27001. The 2022 version reorganizes the controls into four thematic categories (organizational, people, physical, and technological), contains 93 controls, and introduces 11 new controls.",
   "website": "https://www.iso.org/standard/75652.html",
   "organization": "ISO/IEC",
   "releaseDate": "2022-02-15",
@@ -16,157 +16,415 @@
     "organizational": 37,
     "people": 8,
     "physical": 14,
-    "technological": 34
+    "technological": 34,
+    "totalCategories": 4,
+    "totalSubcategories": 20,
+    "level1": 93,
+    "level2": 0,
+    "level3": 0
   },
   "categories": [
     {
       "id": "organizational",
       "code": "ORG",
-      "name": "组织控制",
-      "description": "定义信息安全管理体系的组织层面控制",
+      "name": "Organizational controls",
+      "description": "Governance, operational, supplier and compliance-related controls.",
       "requirements": 37,
       "subcategories": [
         {
           "id": "org-governance",
           "code": "ORG.1",
-          "name": "信息安全治理",
-          "description": "建立信息安全治理框架",
+          "name": "Governance and policy",
+          "description": "Contains controls 5.1 through 5.5.",
           "requirements": [
             {
-              "id": "org-1-1",
+              "id": "iso-27002-2022-5-1",
               "code": "5.1",
-              "name": "信息安全政策",
-              "description": "建立信息安全政策并定期审查。政策应得到管理层批准并传达给所有人员。",
+              "name": "Policies for information security",
+              "description": "Implement control 5.1 (Policies for information security) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查信息安全政策文档及批准记录"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "org-1-2",
+              "id": "iso-27002-2022-5-2",
               "code": "5.2",
-              "name": "信息安全角色",
-              "description": "定义和分配信息安全角色和责任，确保职责明确。",
+              "name": "Information security roles and responsibilities",
+              "description": "Implement control 5.2 (Information security roles and responsibilities) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查角色分配矩阵和责任文档"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "org-1-3",
+              "id": "iso-27002-2022-5-3",
               "code": "5.3",
-              "name": "职责分离",
-              "description": "实施职责分离防止未授权访问和欺诈。",
-              "level": "2",
-              "verification": "审查职责分离实施情况"
-            },
-            {
-              "id": "org-1-4",
-              "code": "5.4",
-              "name": "管理责任",
-              "description": "管理层承担信息安全责任，确保资源分配和政策执行。",
+              "name": "Segregation of duties",
+              "description": "Implement control 5.3 (Segregation of duties) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查管理责任声明和执行记录"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "org-1-5",
+              "id": "iso-27002-2022-5-4",
+              "code": "5.4",
+              "name": "Management responsibilities",
+              "description": "Implement control 5.4 (Management responsibilities) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-5-5",
               "code": "5.5",
-              "name": "与权威机构的联系",
-              "description": "建立与监管机构、执法部门的联系渠道。",
-              "level": "2",
-              "verification": "审查联系机制和沟通记录"
+              "name": "Contact with authorities",
+              "description": "Implement control 5.5 (Contact with authorities) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             }
           ]
         },
         {
           "id": "org-risk",
           "code": "ORG.2",
-          "name": "风险管理",
-          "description": "实施企业风险管理",
+          "name": "Risk and asset governance",
+          "description": "Contains controls 5.6 through 5.10.",
           "requirements": [
             {
-              "id": "org-2-1",
+              "id": "iso-27002-2022-5-6",
               "code": "5.6",
-              "name": "风险评估",
-              "description": "定期进行信息安全风险评估，识别威胁和漏洞。",
+              "name": "Contact with special interest groups",
+              "description": "Implement control 5.6 (Contact with special interest groups) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查风险评估报告"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "org-2-2",
+              "id": "iso-27002-2022-5-7",
               "code": "5.7",
-              "name": "风险处置",
-              "description": "实施风险处置计划，选择并实施适当的控制措施。",
+              "name": "Threat intelligence",
+              "description": "Implement control 5.7 (Threat intelligence) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查风险处置计划和实施记录"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "org-2-3",
+              "id": "iso-27002-2022-5-8",
               "code": "5.8",
-              "name": "风险接受",
-              "description": "正式接受残余风险，获得管理层批准。",
-              "level": "2",
-              "verification": "审查风险接受声明和批准记录"
+              "name": "Information security in project management",
+              "description": "Implement control 5.8 (Information security in project management) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "org-2-4",
+              "id": "iso-27002-2022-5-9",
               "code": "5.9",
-              "name": "风险监控",
-              "description": "持续监控信息安全风险状态和控制有效性。",
-              "level": "2",
-              "verification": "审查风险监控报告"
+              "name": "Inventory of information and other associated assets",
+              "description": "Implement control 5.9 (Inventory of information and other associated assets) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "org-2-5",
+              "id": "iso-27002-2022-5-10",
               "code": "5.10",
-              "name": "风险沟通",
-              "description": "与利益相关者沟通风险信息和控制状态。",
-              "level": "2",
-              "verification": "审查风险沟通记录"
+              "name": "Acceptable use of information and other associated assets",
+              "description": "Implement control 5.10 (Acceptable use of information and other associated assets) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             }
           ]
         },
         {
           "id": "org-operations",
           "code": "ORG.3",
-          "name": "运营安全",
-          "description": "管理日常运营安全",
+          "name": "Operational information controls",
+          "description": "Contains controls 5.11 through 5.15.",
           "requirements": [
             {
-              "id": "org-3-1",
+              "id": "iso-27002-2022-5-11",
               "code": "5.11",
-              "name": "资产清单",
-              "description": "维护信息资产清单，包括所有权和位置。",
+              "name": "Return of assets",
+              "description": "Implement control 5.11 (Return of assets) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查资产清单和更新记录"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "org-3-2",
+              "id": "iso-27002-2022-5-12",
               "code": "5.12",
-              "name": "资产分类",
-              "description": "对信息资产进行分类，确定保护级别。",
+              "name": "Classification of information",
+              "description": "Implement control 5.12 (Classification of information) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查资产分类方案"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "org-3-3",
+              "id": "iso-27002-2022-5-13",
               "code": "5.13",
-              "name": "标记处理",
-              "description": "根据分类标记和处理信息，确保适当保护。",
-              "level": "2",
-              "verification": "审查标记处理程序"
-            },
-            {
-              "id": "org-3-4",
-              "code": "5.14",
-              "name": "信息传输",
-              "description": "安全地传输信息，保护传输中的数据。",
-              "level": "2",
-              "verification": "审查传输安全控制"
-            },
-            {
-              "id": "org-3-5",
-              "code": "5.15",
-              "name": "访问控制策略",
-              "description": "制定访问控制策略，基于业务和安全要求。",
+              "name": "Labelling of information",
+              "description": "Implement control 5.13 (Labelling of information) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查访问控制策略文档"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-5-14",
+              "code": "5.14",
+              "name": "Information transfer",
+              "description": "Implement control 5.14 (Information transfer) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-5-15",
+              "code": "5.15",
+              "name": "Access control",
+              "description": "Implement control 5.15 (Access control) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            }
+          ]
+        },
+        {
+          "id": "org-identity-access",
+          "code": "ORG.4",
+          "name": "Identity and access governance",
+          "description": "Contains controls 5.16 through 5.18.",
+          "requirements": [
+            {
+              "id": "iso-27002-2022-5-16",
+              "code": "5.16",
+              "name": "Identity management",
+              "description": "Implement control 5.16 (Identity management) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-5-17",
+              "code": "5.17",
+              "name": "Authentication information",
+              "description": "Implement control 5.17 (Authentication information) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-5-18",
+              "code": "5.18",
+              "name": "Access rights",
+              "description": "Implement control 5.18 (Access rights) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            }
+          ]
+        },
+        {
+          "id": "org-supplier",
+          "code": "ORG.5",
+          "name": "Supplier security governance",
+          "description": "Contains controls 5.19 through 5.22.",
+          "requirements": [
+            {
+              "id": "iso-27002-2022-5-19",
+              "code": "5.19",
+              "name": "Information security in supplier relationships",
+              "description": "Implement control 5.19 (Information security in supplier relationships) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-5-20",
+              "code": "5.20",
+              "name": "Addressing information security within supplier agreements",
+              "description": "Implement control 5.20 (Addressing information security within supplier agreements) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-5-21",
+              "code": "5.21",
+              "name": "Managing information security in the ICT supply chain",
+              "description": "Implement control 5.21 (Managing information security in the ICT supply chain) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-5-22",
+              "code": "5.22",
+              "name": "Monitoring, review and change management of supplier services",
+              "description": "Implement control 5.22 (Monitoring, review and change management of supplier services) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            }
+          ]
+        },
+        {
+          "id": "org-cloud-incident",
+          "code": "ORG.6",
+          "name": "Cloud and incident controls",
+          "description": "Contains controls 5.23 through 5.28.",
+          "requirements": [
+            {
+              "id": "iso-27002-2022-5-23",
+              "code": "5.23",
+              "name": "Information security for use of cloud services",
+              "description": "Implement control 5.23 (Information security for use of cloud services) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-5-24",
+              "code": "5.24",
+              "name": "Information security incident management planning and preparation",
+              "description": "Implement control 5.24 (Information security incident management planning and preparation) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-5-25",
+              "code": "5.25",
+              "name": "Assessment and decision on information security events",
+              "description": "Implement control 5.25 (Assessment and decision on information security events) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-5-26",
+              "code": "5.26",
+              "name": "Response to information security incidents",
+              "description": "Implement control 5.26 (Response to information security incidents) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-5-27",
+              "code": "5.27",
+              "name": "Learning from information security incidents",
+              "description": "Implement control 5.27 (Learning from information security incidents) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-5-28",
+              "code": "5.28",
+              "name": "Collection of evidence",
+              "description": "Implement control 5.28 (Collection of evidence) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            }
+          ]
+        },
+        {
+          "id": "org-resilience-compliance",
+          "code": "ORG.7",
+          "name": "Resilience and compliance controls",
+          "description": "Contains controls 5.29 through 5.33.",
+          "requirements": [
+            {
+              "id": "iso-27002-2022-5-29",
+              "code": "5.29",
+              "name": "Information security during disruption",
+              "description": "Implement control 5.29 (Information security during disruption) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-5-30",
+              "code": "5.30",
+              "name": "ICT readiness for business continuity",
+              "description": "Implement control 5.30 (ICT readiness for business continuity) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-5-31",
+              "code": "5.31",
+              "name": "Legal, statutory, regulatory and contractual requirements",
+              "description": "Implement control 5.31 (Legal, statutory, regulatory and contractual requirements) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-5-32",
+              "code": "5.32",
+              "name": "Intellectual property rights",
+              "description": "Implement control 5.32 (Intellectual property rights) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-5-33",
+              "code": "5.33",
+              "name": "Protection of records",
+              "description": "Implement control 5.33 (Protection of records) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            }
+          ]
+        },
+        {
+          "id": "org-privacy-procedure",
+          "code": "ORG.8",
+          "name": "Privacy and operating procedure controls",
+          "description": "Contains controls 5.34 through 5.37.",
+          "requirements": [
+            {
+              "id": "iso-27002-2022-5-34",
+              "code": "5.34",
+              "name": "Privacy and protection of PII",
+              "description": "Implement control 5.34 (Privacy and protection of PII) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-5-35",
+              "code": "5.35",
+              "name": "Independent review of information security",
+              "description": "Implement control 5.35 (Independent review of information security) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-5-36",
+              "code": "5.36",
+              "name": "Compliance with policies, rules and standards for information security",
+              "description": "Implement control 5.36 (Compliance with policies, rules and standards for information security) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-5-37",
+              "code": "5.37",
+              "name": "Documented operating procedures",
+              "description": "Implement control 5.37 (Documented operating procedures) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             }
           ]
         }
@@ -175,87 +433,95 @@
     {
       "id": "people",
       "code": "PPL",
-      "name": "人员控制",
-      "description": "管理与人员相关的安全风险",
+      "name": "People controls",
+      "description": "Controls related to personnel security and security responsibilities.",
       "requirements": 8,
       "subcategories": [
         {
           "id": "ppl-screening",
           "code": "PPL.1",
-          "name": "人员筛选",
-          "description": "筛选和聘用安全人员",
+          "name": "Screening and onboarding",
+          "description": "Contains controls 6.1 through 6.4.",
           "requirements": [
             {
-              "id": "ppl-1-1",
+              "id": "iso-27002-2022-6-1",
               "code": "6.1",
-              "name": "背景调查",
-              "description": "对候选人进行背景调查，验证资格和诚信。",
-              "level": "2",
-              "verification": "审查背景调查程序"
+              "name": "Screening",
+              "description": "Implement control 6.1 (Screening) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "ppl-1-2",
+              "id": "iso-27002-2022-6-2",
               "code": "6.2",
-              "name": "聘用条款",
-              "description": "在聘用合同中包含安全条款和责任。",
+              "name": "Terms and conditions of employment",
+              "description": "Implement control 6.2 (Terms and conditions of employment) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查聘用合同"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "ppl-1-3",
+              "id": "iso-27002-2022-6-3",
               "code": "6.3",
-              "name": "保密协议",
-              "description": "要求人员签署保密协议。",
+              "name": "Information security awareness, education and training",
+              "description": "Implement control 6.3 (Information security awareness, education and training) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查保密协议"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "ppl-1-4",
+              "id": "iso-27002-2022-6-4",
               "code": "6.4",
-              "name": "定期审查",
-              "description": "定期审查人员安全状态，特别是特权用户。",
-              "level": "2",
-              "verification": "审查定期审查记录"
+              "name": "Disciplinary process",
+              "description": "Implement control 6.4 (Disciplinary process) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             }
           ]
         },
         {
-          "id": "ppl-awareness",
+          "id": "ppl-employment",
           "code": "PPL.2",
-          "name": "意识与培训",
-          "description": "提升人员安全意识",
+          "name": "Employment lifecycle and reporting",
+          "description": "Contains controls 6.5 through 6.8.",
           "requirements": [
             {
-              "id": "ppl-2-1",
+              "id": "iso-27002-2022-6-5",
               "code": "6.5",
-              "name": "安全培训",
-              "description": "提供信息安全培训，包括政策和程序。",
+              "name": "Responsibilities after termination or change of employment",
+              "description": "Implement control 6.5 (Responsibilities after termination or change of employment) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查培训记录"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "ppl-2-2",
+              "id": "iso-27002-2022-6-6",
               "code": "6.6",
-              "name": "意识提升",
-              "description": "提升安全意识和文化，定期更新培训内容。",
+              "name": "Confidentiality or non-disclosure agreements",
+              "description": "Implement control 6.6 (Confidentiality or non-disclosure agreements) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查意识活动记录"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "ppl-2-3",
+              "id": "iso-27002-2022-6-7",
               "code": "6.7",
-              "name": "纪律流程",
-              "description": "建立违反安全政策的纪律流程。",
-              "level": "2",
-              "verification": "审查纪律流程"
+              "name": "Remote working",
+              "description": "Implement control 6.7 (Remote working) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "ppl-2-4",
+              "id": "iso-27002-2022-6-8",
               "code": "6.8",
-              "name": "离职管理",
-              "description": "管理员工离职的安全事项，及时撤销访问权限。",
+              "name": "Information security event reporting",
+              "description": "Implement control 6.8 (Information security event reporting) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查离职流程"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             }
           ]
         }
@@ -264,143 +530,157 @@
     {
       "id": "physical",
       "code": "PHY",
-      "name": "物理控制",
-      "description": "保护物理环境和资产",
+      "name": "Physical controls",
+      "description": "Controls for physical areas, equipment and environmental protection.",
       "requirements": 14,
       "subcategories": [
         {
           "id": "phy-perimeter",
           "code": "PHY.1",
-          "name": "物理边界",
-          "description": "保护物理边界安全",
+          "name": "Perimeter and access",
+          "description": "Contains controls 7.1 through 7.5.",
           "requirements": [
             {
-              "id": "phy-1-1",
+              "id": "iso-27002-2022-7-1",
               "code": "7.1",
-              "name": "安全区域",
-              "description": "定义和保护安全区域，防止未授权访问。",
+              "name": "Physical security perimeters",
+              "description": "Implement control 7.1 (Physical security perimeters) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查安全区域定义"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "phy-1-2",
+              "id": "iso-27002-2022-7-2",
               "code": "7.2",
-              "name": "物理入口",
-              "description": "控制物理入口，使用访问控制机制。",
+              "name": "Physical entry",
+              "description": "Implement control 7.2 (Physical entry) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查入口控制"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "phy-1-3",
+              "id": "iso-27002-2022-7-3",
               "code": "7.3",
-              "name": "办公室安全",
-              "description": "保护办公室和设施，防止物理威胁。",
+              "name": "Securing offices, rooms and facilities",
+              "description": "Implement control 7.3 (Securing offices, rooms and facilities) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查办公室安全措施"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "phy-1-4",
+              "id": "iso-27002-2022-7-4",
               "code": "7.4",
-              "name": "物理监控",
-              "description": "监控物理环境，检测入侵和异常。",
-              "level": "2",
-              "verification": "审查物理监控系统"
+              "name": "Physical security monitoring",
+              "description": "Implement control 7.4 (Physical security monitoring) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "phy-1-5",
+              "id": "iso-27002-2022-7-5",
               "code": "7.5",
-              "name": "物理防护",
-              "description": "防护物理威胁，如火灾、水灾等。",
-              "level": "2",
-              "verification": "审查物理防护措施"
+              "name": "Protecting against physical and environmental threats",
+              "description": "Implement control 7.5 (Protecting against physical and environmental threats) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             }
           ]
         },
         {
           "id": "phy-equipment",
           "code": "PHY.2",
-          "name": "设备安全",
-          "description": "保护设备和资产",
+          "name": "Secure area operations and equipment",
+          "description": "Contains controls 7.6 through 7.10.",
           "requirements": [
             {
-              "id": "phy-2-1",
+              "id": "iso-27002-2022-7-6",
               "code": "7.6",
-              "name": "设备安置",
-              "description": "安全地安置设备，减少环境威胁。",
+              "name": "Working in secure areas",
+              "description": "Implement control 7.6 (Working in secure areas) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查设备安置"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "phy-2-2",
+              "id": "iso-27002-2022-7-7",
               "code": "7.7",
-              "name": "电力供应",
-              "description": "确保持续电力供应，使用UPS等设备。",
+              "name": "Clear desk and clear screen",
+              "description": "Implement control 7.7 (Clear desk and clear screen) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查电力供应保障"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "phy-2-3",
+              "id": "iso-27002-2022-7-8",
               "code": "7.8",
-              "name": "布线安全",
-              "description": "保护通信布线，防止窃听和干扰。",
-              "level": "2",
-              "verification": "审查布线安全"
+              "name": "Equipment siting and protection",
+              "description": "Implement control 7.8 (Equipment siting and protection) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "phy-2-4",
+              "id": "iso-27002-2022-7-9",
               "code": "7.9",
-              "name": "设备维护",
-              "description": "维护设备安全，确保正常运行。",
+              "name": "Security of assets off-premises",
+              "description": "Implement control 7.9 (Security of assets off-premises) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查设备维护记录"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "phy-2-5",
+              "id": "iso-27002-2022-7-10",
               "code": "7.10",
-              "name": "资产处置",
-              "description": "安全地处置资产，清除敏感数据。",
+              "name": "Storage media",
+              "description": "Implement control 7.10 (Storage media) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查资产处置程序"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             }
           ]
         },
         {
-          "id": "phy-storage",
+          "id": "phy-operations",
           "code": "PHY.3",
-          "name": "存储介质",
-          "description": "管理存储介质安全",
+          "name": "Infrastructure and lifecycle operations",
+          "description": "Contains controls 7.11 through 7.14.",
           "requirements": [
             {
-              "id": "phy-3-1",
+              "id": "iso-27002-2022-7-11",
               "code": "7.11",
-              "name": "介质管理",
-              "description": "管理存储介质，防止未授权访问。",
+              "name": "Supporting utilities",
+              "description": "Implement control 7.11 (Supporting utilities) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查介质管理"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "phy-3-2",
+              "id": "iso-27002-2022-7-12",
               "code": "7.12",
-              "name": "介质处置",
-              "description": "安全地处置介质，彻底删除数据。",
+              "name": "Cabling security",
+              "description": "Implement control 7.12 (Cabling security) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查介质处置"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "phy-3-3",
+              "id": "iso-27002-2022-7-13",
               "code": "7.13",
-              "name": "设备转移",
-              "description": "安全地转移设备，防止数据泄露。",
-              "level": "2",
-              "verification": "审查设备转移程序"
+              "name": "Equipment maintenance",
+              "description": "Implement control 7.13 (Equipment maintenance) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "phy-3-4",
+              "id": "iso-27002-2022-7-14",
               "code": "7.14",
-              "name": "备用设备",
-              "description": "维护备用设备，确保业务连续性。",
-              "level": "2",
-              "verification": "审查备用设备清单"
+              "name": "Secure disposal or re-use of equipment",
+              "description": "Implement control 7.14 (Secure disposal or re-use of equipment) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             }
           ]
         }
@@ -409,155 +689,377 @@
     {
       "id": "technological",
       "code": "TEC",
-      "name": "技术控制",
-      "description": "实施技术层面的安全控制",
+      "name": "Technological controls",
+      "description": "Controls for technical safeguards across systems, networks and development.",
       "requirements": 34,
       "subcategories": [
         {
           "id": "tec-access",
           "code": "TEC.1",
-          "name": "访问控制",
-          "description": "实施技术访问控制",
+          "name": "Access and authentication",
+          "description": "Contains controls 8.1 through 8.5.",
           "requirements": [
             {
-              "id": "tec-1-1",
+              "id": "iso-27002-2022-8-1",
               "code": "8.1",
-              "name": "用户识别",
-              "description": "唯一识别和认证用户，防止冒用身份。",
+              "name": "User endpoint devices",
+              "description": "Implement control 8.1 (User endpoint devices) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查用户识别机制"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "tec-1-2",
+              "id": "iso-27002-2022-8-2",
               "code": "8.2",
-              "name": "特权访问",
-              "description": "控制特权访问权限，限制和监控使用。",
+              "name": "Privileged access rights",
+              "description": "Implement control 8.2 (Privileged access rights) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查特权访问控制"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "tec-1-3",
+              "id": "iso-27002-2022-8-3",
               "code": "8.3",
-              "name": "信息访问",
-              "description": "限制信息访问，基于业务需求授权。",
+              "name": "Information access restriction",
+              "description": "Implement control 8.3 (Information access restriction) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查信息访问控制"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "tec-1-4",
+              "id": "iso-27002-2022-8-4",
               "code": "8.4",
-              "name": "源代码访问",
-              "description": "控制源代码访问，防止未授权修改。",
-              "level": "2",
-              "verification": "审查源代码访问控制"
+              "name": "Access to source code",
+              "description": "Implement control 8.4 (Access to source code) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "tec-1-5",
+              "id": "iso-27002-2022-8-5",
               "code": "8.5",
-              "name": "安全登录",
-              "description": "实施安全登录程序，使用强认证。",
+              "name": "Secure authentication",
+              "description": "Implement control 8.5 (Secure authentication) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查登录安全"
-            }
-          ]
-        },
-        {
-          "id": "tec-crypto",
-          "code": "TEC.2",
-          "name": "密码学",
-          "description": "使用密码学保护信息",
-          "requirements": [
-            {
-              "id": "tec-2-1",
-              "code": "8.6",
-              "name": "加密策略",
-              "description": "制定加密使用策略，选择适当算法。",
-              "level": "1",
-              "verification": "审查加密策略"
-            },
-            {
-              "id": "tec-2-2",
-              "code": "8.7",
-              "name": "密钥管理",
-              "description": "管理加密密钥，保护密钥生命周期。",
-              "level": "2",
-              "verification": "审查密钥管理"
-            },
-            {
-              "id": "tec-2-3",
-              "code": "8.8",
-              "name": "传输加密",
-              "description": "加密传输中的信息，保护通信安全。",
-              "level": "1",
-              "verification": "审查传输加密"
-            },
-            {
-              "id": "tec-2-4",
-              "code": "8.9",
-              "name": "存储加密",
-              "description": "加密存储的信息，保护静态数据。",
-              "level": "2",
-              "verification": "审查存储加密"
-            },
-            {
-              "id": "tec-2-5",
-              "code": "8.10",
-              "name": "密钥保护",
-              "description": "保护加密密钥，防止未授权访问。",
-              "level": "2",
-              "verification": "审查密钥保护"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             }
           ]
         },
         {
           "id": "tec-operations",
-          "code": "TEC.3",
-          "name": "运营安全",
-          "description": "确保运营环境安全",
+          "code": "TEC.2",
+          "name": "Technical operations baseline",
+          "description": "Contains controls 8.6 through 8.10.",
           "requirements": [
             {
-              "id": "tec-3-1",
+              "id": "iso-27002-2022-8-6",
+              "code": "8.6",
+              "name": "Capacity management",
+              "description": "Implement control 8.6 (Capacity management) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-8-7",
+              "code": "8.7",
+              "name": "Protection against malware",
+              "description": "Implement control 8.7 (Protection against malware) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-8-8",
+              "code": "8.8",
+              "name": "Management of technical vulnerabilities",
+              "description": "Implement control 8.8 (Management of technical vulnerabilities) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-8-9",
+              "code": "8.9",
+              "name": "Configuration management",
+              "description": "Implement control 8.9 (Configuration management) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-8-10",
+              "code": "8.10",
+              "name": "Information deletion",
+              "description": "Implement control 8.10 (Information deletion) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            }
+          ]
+        },
+        {
+          "id": "tec-data-protection",
+          "code": "TEC.3",
+          "name": "Data protection controls",
+          "description": "Contains controls 8.11 through 8.15.",
+          "requirements": [
+            {
+              "id": "iso-27002-2022-8-11",
               "code": "8.11",
-              "name": "恶意软件防护",
-              "description": "防护恶意软件，使用防病毒工具。",
+              "name": "Data masking",
+              "description": "Implement control 8.11 (Data masking) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查恶意软件防护"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "tec-3-2",
+              "id": "iso-27002-2022-8-12",
               "code": "8.12",
-              "name": "备份",
-              "description": "备份信息资产，确保可恢复性。",
+              "name": "Data leakage prevention",
+              "description": "Implement control 8.12 (Data leakage prevention) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查备份"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "tec-3-3",
+              "id": "iso-27002-2022-8-13",
               "code": "8.13",
-              "name": "日志记录",
-              "description": "记录和监控活动，支持审计和调查。",
+              "name": "Information backup",
+              "description": "Implement control 8.13 (Information backup) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查日志记录"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "tec-3-4",
+              "id": "iso-27002-2022-8-14",
               "code": "8.14",
-              "name": "系统监控",
-              "description": "监控系统活动，检测异常和威胁。",
-              "level": "2",
-              "verification": "审查系统监控"
+              "name": "Redundancy of information processing facilities",
+              "description": "Implement control 8.14 (Redundancy of information processing facilities) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             },
             {
-              "id": "tec-3-5",
+              "id": "iso-27002-2022-8-15",
               "code": "8.15",
-              "name": "时钟同步",
-              "description": "同步系统时钟，确保日志准确性。",
+              "name": "Logging",
+              "description": "Implement control 8.15 (Logging) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
               "level": "1",
-              "verification": "审查时钟同步"
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            }
+          ]
+        },
+        {
+          "id": "tec-monitoring",
+          "code": "TEC.4",
+          "name": "Monitoring and system integrity",
+          "description": "Contains controls 8.16 through 8.20.",
+          "requirements": [
+            {
+              "id": "iso-27002-2022-8-16",
+              "code": "8.16",
+              "name": "Monitoring activities",
+              "description": "Implement control 8.16 (Monitoring activities) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-8-17",
+              "code": "8.17",
+              "name": "Clock synchronization",
+              "description": "Implement control 8.17 (Clock synchronization) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-8-18",
+              "code": "8.18",
+              "name": "Use of privileged utility programs",
+              "description": "Implement control 8.18 (Use of privileged utility programs) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-8-19",
+              "code": "8.19",
+              "name": "Installation of software on operational systems",
+              "description": "Implement control 8.19 (Installation of software on operational systems) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-8-20",
+              "code": "8.20",
+              "name": "Network security",
+              "description": "Implement control 8.20 (Network security) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            }
+          ]
+        },
+        {
+          "id": "tec-network",
+          "code": "TEC.5",
+          "name": "Network and crypto controls",
+          "description": "Contains controls 8.21 through 8.25.",
+          "requirements": [
+            {
+              "id": "iso-27002-2022-8-21",
+              "code": "8.21",
+              "name": "Security of network services",
+              "description": "Implement control 8.21 (Security of network services) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-8-22",
+              "code": "8.22",
+              "name": "Segregation of networks",
+              "description": "Implement control 8.22 (Segregation of networks) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-8-23",
+              "code": "8.23",
+              "name": "Web filtering",
+              "description": "Implement control 8.23 (Web filtering) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-8-24",
+              "code": "8.24",
+              "name": "Use of cryptography",
+              "description": "Implement control 8.24 (Use of cryptography) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-8-25",
+              "code": "8.25",
+              "name": "Secure development life cycle",
+              "description": "Implement control 8.25 (Secure development life cycle) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            }
+          ]
+        },
+        {
+          "id": "tec-secure-development",
+          "code": "TEC.6",
+          "name": "Secure development controls",
+          "description": "Contains controls 8.26 through 8.30.",
+          "requirements": [
+            {
+              "id": "iso-27002-2022-8-26",
+              "code": "8.26",
+              "name": "Application security requirements",
+              "description": "Implement control 8.26 (Application security requirements) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-8-27",
+              "code": "8.27",
+              "name": "Secure system architecture and engineering principles",
+              "description": "Implement control 8.27 (Secure system architecture and engineering principles) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-8-28",
+              "code": "8.28",
+              "name": "Secure coding",
+              "description": "Implement control 8.28 (Secure coding) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-8-29",
+              "code": "8.29",
+              "name": "Security testing in development and acceptance",
+              "description": "Implement control 8.29 (Security testing in development and acceptance) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-8-30",
+              "code": "8.30",
+              "name": "Outsourced development",
+              "description": "Implement control 8.30 (Outsourced development) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            }
+          ]
+        },
+        {
+          "id": "tec-change-audit",
+          "code": "TEC.7",
+          "name": "Change and audit protections",
+          "description": "Contains controls 8.31 through 8.34.",
+          "requirements": [
+            {
+              "id": "iso-27002-2022-8-31",
+              "code": "8.31",
+              "name": "Separation of development, test and production environments",
+              "description": "Implement control 8.31 (Separation of development, test and production environments) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-8-32",
+              "code": "8.32",
+              "name": "Change management",
+              "description": "Implement control 8.32 (Change management) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-8-33",
+              "code": "8.33",
+              "name": "Test information",
+              "description": "Implement control 8.33 (Test information) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
+            },
+            {
+              "id": "iso-27002-2022-8-34",
+              "code": "8.34",
+              "name": "Protection of information systems during audit testing",
+              "description": "Implement control 8.34 (Protection of information systems during audit testing) in line with ISO/IEC 27002:2022 guidance and align with ISO/IEC 27001:2022 Annex A applicability.",
+              "level": "1",
+              "verification": "Verify documented policy/procedure, implementation evidence, and periodic review records for this control.",
+              "questionType": "control"
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "source": {
+    "type": "official-standard-catalog",
+    "primaryUrl": "https://www.iso.org/standard/75652.html"
+  }
 }

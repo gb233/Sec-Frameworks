@@ -1,17 +1,39 @@
 import { notFound } from 'next/navigation';
+import type { ComponentType } from 'react';
 import { getFrameworkServer, getFrameworksServer } from '@/lib/data-loader-server';
-import FrameworkSidebar from '@/components/FrameworkSidebar';
-import RequirementList from '@/components/RequirementList';
-import FrameworkHeader from '@/components/FrameworkHeader';
 import { getServerLanguage } from '@/lib/server-language';
+import {
+  resolveFrameworkPresentationProfile,
+  type FrameworkPresentationMode,
+} from '@/lib/framework-presentation';
+import DefaultFrameworkModeView from '@/components/framework-modes/DefaultFrameworkModeView';
+import SammyFrameworkModeView from '@/components/framework-modes/SammyFrameworkModeView';
+import RegulationFrameworkModeView from '@/components/framework-modes/RegulationFrameworkModeView';
+import type { FrameworkModeViewProps } from '@/components/framework-modes/types';
 
 export const dynamic = 'force-dynamic';
 
 interface Props {
   params: { id: string };
+  searchParams?: {
+    category?: string | string[];
+    subcategory?: string | string[];
+  };
 }
 
-export default async function FrameworkPage({ params }: Props) {
+function resolveQueryParam(value?: string | string[]): string | undefined {
+  if (typeof value === 'string') return value;
+  if (Array.isArray(value) && value.length > 0) return value[0];
+  return undefined;
+}
+
+const MODE_VIEW_COMPONENTS = {
+  default: DefaultFrameworkModeView,
+  sammy: SammyFrameworkModeView,
+  regulation: RegulationFrameworkModeView,
+} as const satisfies Record<FrameworkPresentationMode, ComponentType<FrameworkModeViewProps>>;
+
+export default async function FrameworkPage({ params, searchParams }: Props) {
   const lang = getServerLanguage();
   const isZh = lang === 'zh';
 
@@ -22,79 +44,81 @@ export default async function FrameworkPage({ params }: Props) {
     notFound();
   }
 
+  const presentationProfile = resolveFrameworkPresentationProfile(framework);
+
   const allRequirements = framework.categories.flatMap((category) =>
     category.subcategories.flatMap((subcategory) =>
-      subcategory.requirements.map((requirement) => ({
+      subcategory.requirements
+        .filter((requirement) => requirement.questionType !== 'rubric')
+        .map((requirement) => ({
         ...requirement,
         categoryName: category.name,
         subcategoryName: subcategory.name,
-      }))
+        }))
     )
   );
 
+  const requestedCategoryId = resolveQueryParam(searchParams?.category);
+  const requestedSubcategoryId = resolveQueryParam(searchParams?.subcategory);
+
+  let selectedCategory = requestedCategoryId
+    ? framework.categories.find((category) => category.id === requestedCategoryId) || null
+    : null;
+  let selectedSubcategory = null as (typeof framework.categories)[number]['subcategories'][number] | null;
+
+  if (requestedSubcategoryId) {
+    for (const category of framework.categories) {
+      const subcategory = category.subcategories.find((item) => item.id === requestedSubcategoryId);
+      if (subcategory) {
+        selectedCategory = category;
+        selectedSubcategory = subcategory;
+        break;
+      }
+    }
+  }
+
+  const filteredRequirements = selectedSubcategory
+    ? selectedSubcategory.requirements
+      .filter((requirement) => requirement.questionType !== 'rubric')
+      .map((requirement) => ({
+        ...requirement,
+        categoryName: selectedCategory?.name || '',
+        subcategoryName: selectedSubcategory.name,
+      }))
+    : selectedCategory
+      ? selectedCategory.subcategories.flatMap((subcategory) =>
+          subcategory.requirements
+            .filter((requirement) => requirement.questionType !== 'rubric')
+            .map((requirement) => ({
+            ...requirement,
+            categoryName: selectedCategory?.name || '',
+            subcategoryName: subcategory.name,
+            }))
+        )
+      : allRequirements;
+
+  const hasFilter = Boolean(selectedCategory || selectedSubcategory);
+  const ModeView = MODE_VIEW_COMPONENTS[presentationProfile.mode];
+
   return (
-    <div className="min-h-screen px-4 pb-6">
-      <div className="max-w-[1680px] mx-auto pt-6">
-        <div className="rounded-2xl border border-slate-200 bg-white/85 shadow-lg overflow-hidden animate-rise-in">
-          <header className="h-14 border-b border-slate-200 flex items-center px-4 bg-white/90 backdrop-blur shrink-0">
-            <div className="flex items-center gap-2 mr-6">
-              <div className="w-8 h-8 bg-cyan-700 rounded-md flex items-center justify-center shadow-sm">
-                <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-              </div>
-              <span className="font-semibold text-slate-800 text-sm md:text-base truncate">
-                {isZh ? '安规框架集成平台' : 'Security Framework Integration Platform'}
-              </span>
-            </div>
-
-            <FrameworkHeader frameworkId={framework.id} totalRequirements={allRequirements.length} />
-          </header>
-
-          <div className="flex h-[calc(100vh-9rem)] min-h-[620px] overflow-hidden">
-            <FrameworkSidebar framework={framework} allFrameworks={allFrameworks} />
-
-            <main className="flex-1 flex flex-col min-w-0 bg-white/60">
-              <div className="border-b border-slate-200 px-5 py-4 shrink-0 bg-gradient-to-r from-white to-cyan-50/50">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-cyan-700 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm">
-                    <span className="text-white font-bold text-sm">{framework.id.slice(0, 4).toUpperCase()}</span>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h1 className="text-lg md:text-xl font-semibold text-slate-900 text-balance">
-                      {framework.fullName} {framework.version}
-                    </h1>
-                    <p className="text-sm text-slate-600 mt-1 line-clamp-2">{framework.description}</p>
-                    <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-slate-500">
-                      <span>{isZh ? '版本' : 'Version'}: {framework.version}</span>
-                      <span className="text-slate-300">•</span>
-                      <span>{allRequirements.length} {isZh ? '项要求' : 'requirements'}</span>
-                      <span className="text-slate-300">•</span>
-                      <span>{framework.categories.length} {isZh ? '个分类' : 'categories'}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="h-10 border-b border-slate-200 flex items-center px-5 text-sm text-slate-600 shrink-0 bg-white/70">
-                {isZh
-                  ? '当前显示完整框架要求，不按预设等级拆分。'
-                  : 'Showing complete framework requirements without preset level grouping.'}
-              </div>
-
-              <RequirementList requirements={allRequirements} frameworkId={framework.id} />
-            </main>
-          </div>
-        </div>
-      </div>
-    </div>
+    <ModeView
+      framework={framework}
+      allFrameworks={allFrameworks}
+      filteredRequirements={filteredRequirements}
+      allRequirementsCount={allRequirements.length}
+      selectedCategory={selectedCategory}
+      selectedSubcategory={selectedSubcategory}
+      hasFilter={hasFilter}
+      isZh={isZh}
+      presentationProfile={presentationProfile}
+    />
   );
 }
 
 export async function generateMetadata({ params }: Props) {
   const framework = await getFrameworkServer(params.id);
   return {
-    title: framework ? `${framework.name} - Security Framework Integration Platform` : 'Framework Not Found',
+    title: framework ? `${framework.name} - Ciso-Assistant` : 'Framework Not Found',
     description: framework?.description,
   };
 }

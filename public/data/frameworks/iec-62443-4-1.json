@@ -15,7 +15,12 @@
     "totalRequirements": 52,
     "maturity1": 18,
     "maturity2": 18,
-    "maturity3": 16
+    "maturity3": 16,
+    "totalCategories": 4,
+    "totalSubcategories": 11,
+    "level1": 11,
+    "level2": 29,
+    "level3": 12
   },
   "categories": [
     {
@@ -23,7 +28,7 @@
       "code": "SM",
       "name": "SDLC管理",
       "description": "管理安全产品开发生命周期",
-      "requirements": 18,
+      "requirements": 16,
       "subcategories": [
         {
           "id": "sm-policy",
@@ -458,7 +463,7 @@
       "code": "SI",
       "name": "安全实现",
       "description": "安全地实现产品功能",
-      "requirements": 8,
+      "requirements": 10,
       "subcategories": [
         {
           "id": "si-coding",
@@ -537,10 +542,30 @@
               "description": "对发布产物进行签名。",
               "level": "3",
               "verification": "审查签名发布"
+            },
+            {
+              "id": "si-2-5",
+              "code": "SI-2.5",
+              "name": "构建完整性校验",
+              "description": "对构建产物执行完整性校验，并保存校验结果以支持后续审计。",
+              "level": "2",
+              "verification": "审查构建产物完整性校验记录"
+            },
+            {
+              "id": "si-2-6",
+              "code": "SI-2.6",
+              "name": "构建可追溯性",
+              "description": "确保构建过程、工具链版本和发布产物均具备可追溯记录。",
+              "level": "2",
+              "verification": "审查构建链路追溯记录"
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "source": {
+    "type": "official-standard-catalog",
+    "primaryUrl": "https://webstore.iec.ch/en/publication/33615"
+  }
 }

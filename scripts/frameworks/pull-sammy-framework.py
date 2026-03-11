@@ -9,7 +9,7 @@ import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 from urllib.parse import urljoin, urlparse
 
 from lxml import html as lxml_html
@@ -110,41 +110,33 @@ def extract_slug_from_url(url: str) -> Optional[str]:
     return m.group(1) if m else None
 
 
-def list_framework_paths(slug: str, landing_html: str) -> Tuple[int, List[str], Dict[str, str], Dict[str, str]]:
-    # Collect all /browse/{slug}/... links from landing page.
+def extract_paths_from_html(slug: str, page_html: str) -> Set[str]:
+    # Collect all /browse/{slug}/... links and normalize to local tail paths.
     pattern = re.compile(rf"href=['\"](/browse/{re.escape(slug)}/[^'\"?#]+)['\"]")
-    paths = set()
-    for m in pattern.finditer(landing_html):
+    paths: Set[str] = set()
+    for m in pattern.finditer(page_html):
         path = m.group(1)
         parts = [p for p in path.split("/") if p]
-        # Expect ["browse", slug, ...]
+        # Expect ["browse", slug, ...] with at least category/subcategory.
         if len(parts) < 4:
             continue
         if parts[0] != "browse" or parts[1] != slug:
             continue
         local_path = "/".join(parts[2:])
-        paths.add(local_path)
-
-    if not paths:
-        return 0, [], {}, {}
-
-    depth_values = [len(p.split("/")) for p in paths]
-    max_depth = max(depth_values)
-    # Keep only leaf paths (a path without deeper descendants).
-    # This supports mixed-depth frameworks where valid requirement pages exist at
-    # both depth-2 and depth-3 under the same slug.
-    candidate_paths = []
-    for path in sorted(paths):
-        prefix = f"{path}/"
-        if any(other != path and other.startswith(prefix) for other in paths):
+        if len(local_path.split("/")) < 2:
             continue
-        candidate_paths.append(path)
+        paths.add(local_path)
+    return paths
 
-    # Build display names for category/subcategory from landing page nav link titles/text.
-    doc = lxml_html.fromstring(landing_html)
-    category_names: Dict[str, str] = {}
-    subcategory_names: Dict[str, str] = {}
 
+def collect_nav_names(
+    slug: str,
+    page_html: str,
+    category_names: Dict[str, str],
+    subcategory_names: Dict[str, str],
+) -> None:
+    # Read left-nav labels to keep stable human names for category/subcategory.
+    doc = lxml_html.fromstring(page_html)
     side_links = doc.xpath(f"//a[contains(@href, '/browse/{slug}/')]")
     for node in side_links:
         href = node.get("href", "")
@@ -162,10 +154,110 @@ def list_framework_paths(slug: str, landing_html: str) -> Tuple[int, List[str], 
         title_attr = normalize_text(node.get("title"))
         text = normalize_text(" ".join(node.xpath(".//text()")))
         label = title_attr or text
+        if not label:
+            continue
 
-        if label:
-            category_names.setdefault(cat_slug, slug_to_title(cat_slug))
-            subcategory_names.setdefault(f"{cat_slug}/{sub_slug}", label)
+        category_names.setdefault(cat_slug, slug_to_title(cat_slug))
+        subcategory_names.setdefault(f"{cat_slug}/{sub_slug}", label)
+
+
+def list_framework_paths(
+    slug: str,
+    landing_html: str,
+    timeout_sec: int = 20,
+    retries: int = 2,
+    concurrency: int = 8,
+    probe_pages: int = 5,
+) -> Tuple[int, List[str], Dict[str, str], Dict[str, str]]:
+    paths = extract_paths_from_html(slug, landing_html)
+    if not paths:
+        return 0, [], {}, {}
+
+    category_names: Dict[str, str] = {}
+    subcategory_names: Dict[str, str] = {}
+    collect_nav_names(slug, landing_html, category_names, subcategory_names)
+
+    fetched_discovery_pages: Set[str] = set()
+    discovery_mode = "probe"
+    any_deeper_discovered = False
+    max_probe_pages = max(1, probe_pages)
+
+    def unresolved_depth2_paths() -> List[str]:
+        depth2 = sorted(p for p in paths if len(p.split("/")) == 2)
+        out: List[str] = []
+        for p in depth2:
+            if p in fetched_discovery_pages:
+                continue
+            prefix = f"{p}/"
+            if any(other != p and other.startswith(prefix) for other in paths):
+                continue
+            out.append(p)
+        return out
+
+    while True:
+        unresolved = unresolved_depth2_paths()
+        if not unresolved:
+            break
+
+        batch = unresolved if discovery_mode == "full" else unresolved[:max_probe_pages]
+        fetch_jobs = []
+        with ThreadPoolExecutor(max_workers=max(1, concurrency)) as pool:
+            future_to_path = {
+                pool.submit(
+                    fetch_text,
+                    urljoin(BASE_URL, f"/browse/{slug}/{path}"),
+                    max(5, timeout_sec),
+                    max(0, retries),
+                ): path
+                for path in batch
+            }
+            for fut in as_completed(future_to_path):
+                path = future_to_path[fut]
+                page_html = fut.result()
+                fetch_jobs.append((path, page_html))
+
+        discovered_in_batch = False
+        for path, page_html in fetch_jobs:
+            fetched_discovery_pages.add(path)
+            collect_nav_names(slug, page_html, category_names, subcategory_names)
+            discovered = extract_paths_from_html(slug, page_html)
+            if any(len(local.split("/")) > 2 for local in discovered):
+                discovered_in_batch = True
+            paths.update(discovered)
+
+        if discovery_mode == "probe":
+            if discovered_in_batch:
+                discovery_mode = "full"
+                any_deeper_discovered = True
+                continue
+            # No deeper links found in probes: avoid doubling fetches for large
+            # depth-2-only frameworks (e.g., NIST 800-53).
+            break
+
+        if discovered_in_batch:
+            any_deeper_discovered = True
+
+    depth_values = [len(p.split("/")) for p in paths]
+    max_depth = max(depth_values) if depth_values else 0
+
+    # Keep only leaf paths (a path without deeper descendants).
+    # This supports mixed-depth frameworks where valid requirement pages exist at
+    # both depth-2 and depth-3 under the same slug.
+    candidate_paths = []
+    for path in sorted(paths):
+        prefix = f"{path}/"
+        if any(other != path and other.startswith(prefix) for other in paths):
+            continue
+        candidate_paths.append(path)
+
+    # If we did discover deeper links, never treat probed depth-2 pages that now
+    # have descendants as leaves.
+    if any_deeper_discovered:
+        candidate_paths = [
+            p
+            for p in candidate_paths
+            if not any(other != p and other.startswith(f"{p}/") for other in paths)
+        ]
 
     return max_depth, candidate_paths, category_names, subcategory_names
 
@@ -218,10 +310,13 @@ def parse_requirement_from_question(
     description = "\n\n".join(description_parts) if description_parts else name
 
     # Infer maturity level upper bound from answer options on same page.
-    answer_texts = [
-        normalize_text(" ".join(btn.xpath(".//text()")))
-        for btn in question_node.xpath(".//button[starts-with(@id, 'answer-')]")
-    ]
+    answer_texts = []
+    for btn in question_node.xpath(".//button[starts-with(@id, 'answer-')]"):
+        text = normalize_text(" ".join(btn.xpath(".//text()")))
+        if text:
+            answer_texts.append(text)
+    # Preserve order while de-duplicating repeated options.
+    answer_texts = list(dict.fromkeys(answer_texts))
     level_candidates = []
     for txt in answer_texts:
         m_lvl = re.search(r"[Ll]evel\\s+(\\d+)", txt)
@@ -241,8 +336,11 @@ def parse_requirement_from_question(
         "code": code,
         "name": name,
         "description": description,
+        "questionType": "control",
         "level": level,
         "verification": "Review requirement evidence and assessment responses.",
+        "_answer_options": answer_texts,
+        "_question_id": qid,
     }
 
 
@@ -281,23 +379,48 @@ def parse_page(
     desc_parts = [p for p in desc_parts if p]
     page_desc = "\n\n".join(desc_parts)
 
-    question_nodes = doc.xpath("//*[@data-question]")
+    # Keep only the outer question containers. Some pages also include a second
+    # inner node (e.g., right-side assessment answer column) with the same
+    # data-question id, which should not be parsed as a separate control.
+    question_nodes = doc.xpath(
+        "//*[@data-question and .//div[contains(@class, 'font-bold') or contains(@class, 'font-semibold')]]"
+    )
     requirements: List[Dict] = []
     seq = seq_start
 
     if question_nodes:
         for q_node in question_nodes:
             seq += 1
-            requirements.append(
-                parse_requirement_from_question(
-                    framework_id=framework_id,
-                    page_code_hint=page_code_hint,
-                    page_title=page_title,
-                    page_desc=page_desc,
-                    question_node=q_node,
-                    sequence=seq,
-                )
+            requirement = parse_requirement_from_question(
+                framework_id=framework_id,
+                page_code_hint=page_code_hint,
+                page_title=page_title,
+                page_desc=page_desc,
+                question_node=q_node,
+                sequence=seq,
             )
+            answer_options = requirement.pop("_answer_options", [])
+            question_id = requirement.pop("_question_id", "")
+            requirements.append(requirement)
+
+            # Represent maturity/rating scales as rubric rows linked to the
+            # parent control, instead of polluting control rows.
+            if len(answer_options) >= 2:
+                seq += 1
+                options_text = " | ".join(answer_options)
+                qid_suffix = question_id or str(seq)
+                requirements.append(
+                    {
+                        "id": f"{requirement['id']}-rubric-{qid_suffix}",
+                        "code": f"{requirement['code']}.R{qid_suffix}",
+                        "name": options_text,
+                        "description": f"Assessment options: {options_text}",
+                        "questionType": "rubric",
+                        "parentControlCode": requirement["code"],
+                        "level": requirement.get("level", "1"),
+                        "verification": "Review requirement evidence and assessment responses.",
+                    }
+                )
     else:
         seq += 1
         code = page_code_hint
@@ -310,6 +433,7 @@ def parse_page(
                 "code": code,
                 "name": page_title,
                 "description": page_desc or page_title,
+                "questionType": "control",
                 "level": "1",
                 "verification": "Review requirement evidence and assessment responses.",
             }
@@ -363,6 +487,7 @@ def build_framework_json(
                 "name": subcategory_names.get(sub_key, slug_to_title(sub_slug)),
                 "description": page["page_desc"] or f"{slug_to_title(sub_slug)} requirements.",
                 "requirements": [],
+                "rubrics": [],
             }
 
         sub = cat["subcategories"][sub_key]
@@ -380,11 +505,15 @@ def build_framework_json(
                 if req_code_seen[req_code] > 1:
                     req["code"] = f"{req_code}.{req_code_seen[req_code]}"
 
-            sub["requirements"].append(req)
+            if req.get("questionType") == "rubric":
+                sub["rubrics"].append(req)
+            else:
+                sub["requirements"].append(req)
 
     category_list = []
     total_subcategories = 0
     total_requirements = 0
+    total_rubrics = 0
     level_counts: Dict[str, int] = {}
 
     for cat_slug in sorted(categories.keys()):
@@ -394,8 +523,10 @@ def build_framework_json(
         for sub_key in sorted(cat["subcategories"].keys()):
             sub = cat["subcategories"][sub_key]
             sub_reqs = sub["requirements"]
+            sub_rubrics = sub["rubrics"]
             cat_req_count += len(sub_reqs)
             total_requirements += len(sub_reqs)
+            total_rubrics += len(sub_rubrics)
             total_subcategories += 1
             for req in sub_reqs:
                 lvl = str(req.get("level", "1"))
@@ -407,6 +538,7 @@ def build_framework_json(
                     "name": sub["name"],
                     "description": sub["description"],
                     "requirements": sub_reqs,
+                    "rubrics": sub_rubrics,
                 }
             )
 
@@ -434,6 +566,7 @@ def build_framework_json(
     }
     out["stats"] = {
         "totalRequirements": total_requirements,
+        "totalRubrics": total_rubrics,
         "totalCategories": len(category_list),
         "totalSubcategories": total_subcategories,
         "level1": level_counts.get("1", 0),
@@ -498,7 +631,13 @@ def main():
         # Keep requested slug for extraction regex; route may redirect downstream to first requirement page.
         pass
 
-    depth, local_paths, category_names, subcategory_names = list_framework_paths(slug, landing_html)
+    depth, local_paths, category_names, subcategory_names = list_framework_paths(
+        slug=slug,
+        landing_html=landing_html,
+        timeout_sec=max(5, args.timeout),
+        retries=max(0, args.retries),
+        concurrency=max(1, args.concurrency),
+    )
     if not local_paths:
         raise RuntimeError(
             f"No framework paths found for slug '{slug}'. "

@@ -54,9 +54,7 @@ export interface Translations {
     home: string;
     frameworks: string;
     frameworkStructure: string;
-    frameworkDescription: string;
     maturityAssessment: string;
-    frameworkMapping: string;
     assessmentReport: string;
     search: string;
     settings: string;
@@ -146,8 +144,8 @@ export interface Translations {
 export const translations: Record<Language, Translations> = {
   zh: {
     common: {
-      appName: '安规框架集成平台',
-      appDescription: '整合国际与中国安全标准，提供映射、评估与差距分析的一体化工作台',
+      appName: 'CISO助手',
+      appDescription: '面向CISO的安全框架评估、治理改进与报告工作台',
       search: '搜索',
       filter: '筛选',
       sort: '排序',
@@ -191,9 +189,7 @@ export const translations: Record<Language, Translations> = {
       home: '首页',
       frameworks: '安全框架',
       frameworkStructure: '框架结构',
-      frameworkDescription: '体系描述',
-      maturityAssessment: '成熟度评估',
-      frameworkMapping: '框架映射',
+      maturityAssessment: '框架评估',
       assessmentReport: '评估报告',
       search: '搜索',
       settings: '设置',
@@ -276,8 +272,8 @@ export const translations: Record<Language, Translations> = {
   },
   en: {
     common: {
-      appName: 'Security Framework Integration Platform',
-      appDescription: 'An integrated workspace for framework mapping, maturity assessment, and compliance gap analysis',
+      appName: 'Ciso-Assistant',
+      appDescription: 'A CISO-focused workspace for framework assessment, governance improvement, and reporting',
       search: 'Search',
       filter: 'Filter',
       sort: 'Sort',
@@ -321,9 +317,7 @@ export const translations: Record<Language, Translations> = {
       home: 'Home',
       frameworks: 'Frameworks',
       frameworkStructure: 'Structure',
-      frameworkDescription: 'Description',
-      maturityAssessment: 'Assessment',
-      frameworkMapping: 'Mapping',
+      maturityAssessment: 'Framework Assessment',
       assessmentReport: 'Report',
       search: 'Search',
       settings: 'Settings',

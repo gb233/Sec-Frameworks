@@ -1,8 +1,8 @@
 {
   "id": "pci-dss",
   "name": "PCI DSS",
-  "fullName": "Payment Card Industry Data Security Standard v4.0",
-  "version": "4.0",
+  "fullName": "Payment Card Industry Data Security Standard v4.0.1",
+  "version": "4.0.1",
   "type": "compliance",
   "domain": "payment-security",
   "description": "PCI DSS is the payment card data security standard designed to protect cardholder data and reduce risk across payment environments.",
@@ -15,7 +15,9 @@
     "totalRequirements": 18,
     "level1": 6,
     "level2": 6,
-    "level3": 6
+    "level3": 6,
+    "totalCategories": 3,
+    "totalSubcategories": 6
   },
   "categories": [
     {
@@ -237,5 +239,9 @@
         }
       ]
     }
-  ]
+  ],
+  "source": {
+    "type": "official-framework-publication",
+    "primaryUrl": "https://www.pcisecuritystandards.org/document_library/"
+  }
 }
